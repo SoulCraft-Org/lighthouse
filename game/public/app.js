@@ -16,28 +16,40 @@ const EDGES = [
   [0, 1], [2, 3], [2, 4], [3, 5], [1, 6], [1, 7], [6, 3], [7, 2], [6, 2], [7, 3],
 ];
 
-/** Parse a glTF 2.0 binary header in-memory and report version, byte length, mesh count, and triangles. */
-export function parseGlbHeader(buffer) {
+function readJsonChunk(buffer, view) {
   if (buffer.byteLength < 20) throw new Error('File too small for glTF binary');
-  const view = new DataView(buffer);
   if (view.getUint32(0, true) !== 0x46546c67) throw new Error('Not a valid .glb binary');
-  const version = view.getUint32(4, true);
+  if (view.getUint32(16, true) !== 0x4e4f534a) throw new Error('Missing glTF JSON chunk');
   const jsonLen = view.getUint32(12, true);
-  const text = new TextDecoder().decode(new Uint8Array(buffer, 20, jsonLen));
-  const gltf = JSON.parse(text);
-  const tris = sumTriangles(gltf);
-  return { version, bytes: buffer.byteLength, meshes: (gltf.meshes ?? []).length, tris };
+  if (jsonLen > buffer.byteLength - 20) throw new Error('Corrupt glTF JSON chunk length');
+  return JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 20, jsonLen)));
+}
+
+function primitiveTris(p, acc) {
+  if (p.indices === undefined) return 0;
+  const count = acc[p.indices]?.count;
+  return Number.isFinite(count) && count > 0 ? Math.floor(count / 3) : 0;
 }
 
 function sumTriangles(gltf) {
   const acc = gltf.accessors ?? [];
   let tris = 0;
   for (const m of gltf.meshes ?? []) {
-    for (const p of m.primitives ?? []) {
-      if (p.indices !== undefined && acc[p.indices]) tris += Math.floor(acc[p.indices].count / 3);
-    }
+    for (const p of m.primitives ?? []) tris += primitiveTris(p, acc);
   }
   return tris;
+}
+
+/** Parse a glTF 2.0 binary header in-memory and report version, byte length, mesh count, and triangles. */
+export function parseGlbHeader(buffer) {
+  const view = new DataView(buffer);
+  const gltf = readJsonChunk(buffer, view);
+  return {
+    version: view.getUint32(4, true),
+    bytes: buffer.byteLength,
+    meshes: (gltf.meshes ?? []).length,
+    tris: sumTriangles(gltf),
+  };
 }
 
 function projectPoint(pt, angle, w, h) {
@@ -81,82 +93,70 @@ function readInitialMotion() {
   }
 }
 
-/** Boot Webseidon quest UI, motion toggle, theme toggle, GLB inspector, and 3D Trident stage. */
-export function startGame() {
-  const state = {
-    theme: 'light',
-    paused: readInitialMotion(),
-    angle: 0,
-    mode: MODES[0].id,
-    client: INITIAL_STATE.client,
-    activeQuests: [...INITIAL_STATE.activeQuests],
-  };
-
-  const renderUi = () => {
-    const score = computeScore(state.activeQuests);
-    document.getElementById('xpBadge').textContent = `Site XP: ${score.xp} / ${score.maxXp}`;
-    renderModes(state, renderUi);
-    renderQuests(state, renderUi);
-    document.getElementById('blueprintOut').textContent = JSON.stringify(buildBlueprint(state), null, 2);
-  };
-
-  wireControls(state, renderUi);
-  renderUi();
-  animateCanvas(state);
-}
-
-function renderModes(state, onChange) {
+function createModeButtons(state, syncAndDraw) {
   const box = document.getElementById('modeButtons');
-  box.innerHTML = MODES.map((m) => `<button type="button" data-mode="${m.id}" class="btn ${m.id === state.mode ? 'active' : ''}">${m.label}</button>`).join('');
-  box.querySelectorAll('[data-mode]').forEach((b) => {
-    b.onclick = () => { state.mode = b.dataset.mode; state.angle += 0.45; onChange(); };
-  });
+  for (const m of MODES) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.mode = m.id;
+    btn.className = 'btn';
+    btn.textContent = m.label;
+    btn.onclick = () => { state.mode = m.id; state.angle += 0.45; syncAndDraw(); };
+    box.appendChild(btn);
+  }
 }
 
-function renderQuests(state, onChange) {
-  const active = new Set(state.activeQuests);
+function createQuestButtons(state, syncUi) {
   const box = document.getElementById('questList');
-  box.innerHTML = QUESTS.map((q) => {
-    const on = active.has(q.id);
-    return `<button type="button" data-q="${q.id}" class="quest-btn ${on ? 'active' : ''}">
-      <div class="quest-title"><span>${on ? '[Ready]' : '[Pending]'} ${q.title}</span><span>${q.prong} +${q.pts}</span></div>
-      <div class="muted">${q.summary}</div>
-    </button>`;
-  }).join('');
-  box.querySelectorAll('[data-q]').forEach((b) => {
-    b.onclick = () => { state.activeQuests = toggleQuest(state.activeQuests, b.dataset.q); onChange(); };
+  for (const q of QUESTS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.q = q.id;
+    btn.className = 'quest-btn';
+
+    const row = document.createElement('div');
+    row.className = 'quest-title';
+    const titleSpan = document.createElement('span');
+    titleSpan.dataset.role = 'title';
+    const ptsSpan = document.createElement('span');
+    ptsSpan.textContent = `${q.prong} +${q.pts}`;
+    row.append(titleSpan, ptsSpan);
+
+    const sub = document.createElement('div');
+    sub.className = 'muted';
+    sub.textContent = q.summary;
+
+    btn.append(row, sub);
+    btn.onclick = () => { state.activeQuests = toggleQuest(state.activeQuests, q.id); syncUi(); };
+    box.appendChild(btn);
+  }
+}
+
+function syncUiState(state) {
+  const score = computeScore(state.activeQuests);
+  const active = new Set(state.activeQuests);
+  document.getElementById('xpBadge').textContent = `Site XP: ${score.xp} / ${score.maxXp}`;
+  document.querySelectorAll('#modeButtons [data-mode]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.mode === state.mode);
   });
+  document.querySelectorAll('#questList [data-q]').forEach((b) => {
+    const q = QUESTS.find((item) => item.id === b.dataset.q);
+    const on = active.has(q.id);
+    b.classList.toggle('active', on);
+    b.querySelector('[data-role="title"]').textContent = `${on ? '[Ready]' : '[Pending]'} ${q.title}`;
+  });
+  document.getElementById('blueprintOut').textContent = JSON.stringify(buildBlueprint(state), null, 2);
 }
 
-function wireControls(state, onChange) {
+function populateClients(state, syncUi) {
   const sel = document.getElementById('clientSelect');
-  sel.innerHTML = DESKTOP_CLIENTS.map((c) => `<option value="${c.id}">${c.label}</option>`).join('');
-  sel.onchange = () => { state.client = sel.value; onChange(); };
-  wireMotion(state);
-  wireTheme(state);
-  wireGlbInput();
-  document.getElementById('copyBtn').onclick = () => navigator.clipboard?.writeText(document.getElementById('blueprintOut').textContent);
-}
-
-function wireMotion(state) {
-  const btn = document.getElementById('motionToggle');
-  const sync = () => {
-    document.documentElement.dataset.motion = state.paused ? 'paused' : 'live';
-    btn.setAttribute('aria-pressed', String(state.paused));
-  };
-  sync();
-  btn.onclick = () => {
-    state.paused = !state.paused;
-    try { localStorage.setItem('motion', state.paused ? 'paused' : 'live'); } catch {}
-    sync();
-  };
-}
-
-function wireTheme(state) {
-  document.getElementById('themeToggle').onclick = () => {
-    state.theme = state.theme === 'light' ? 'vespers' : 'light';
-    document.documentElement.dataset.theme = state.theme;
-  };
+  for (const c of DESKTOP_CLIENTS) {
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = c.label;
+    sel.appendChild(opt);
+  }
+  sel.onchange = () => { state.client = sel.value; syncUi(); };
 }
 
 function wireGlbInput() {
@@ -174,14 +174,57 @@ function wireGlbInput() {
   };
 }
 
-function animateCanvas(state) {
-  const ctx = document.getElementById('stageCanvas').getContext('2d');
-  const step = () => {
-    if (!state.paused) state.angle += 0.018;
-    renderStageFrame(ctx, state.angle, state.theme);
-    requestAnimationFrame(step);
+function makeMotionController(state, drawOnce) {
+  let rafId = 0;
+  const tick = () => {
+    if (state.paused) { rafId = 0; return; }
+    state.angle += 0.018;
+    drawOnce();
+    rafId = requestAnimationFrame(tick);
   };
-  requestAnimationFrame(step);
+  const start = () => { if (!state.paused && !rafId) rafId = requestAnimationFrame(tick); };
+  const stop = () => { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } };
+  return { start, stop };
+}
+
+function wireMotionToggle(state, motion, drawOnce) {
+  const btn = document.getElementById('motionToggle');
+  const sync = () => {
+    document.documentElement.dataset.motion = state.paused ? 'paused' : 'live';
+    btn.setAttribute('aria-pressed', String(state.paused));
+    if (state.paused) { motion.stop(); drawOnce(); } else motion.start();
+  };
+  btn.onclick = () => {
+    state.paused = !state.paused;
+    try { localStorage.setItem('motion', state.paused ? 'paused' : 'live'); } catch {}
+    sync();
+  };
+  sync();
+}
+
+/** Boot Webseidon quest UI, motion toggle, theme toggle, GLB inspector, and 3D Trident stage. */
+export function startGame() {
+  const state = {
+    theme: 'light', paused: readInitialMotion(), angle: 0,
+    mode: MODES[0].id, client: INITIAL_STATE.client, activeQuests: [...INITIAL_STATE.activeQuests],
+  };
+  const ctx = document.getElementById('stageCanvas').getContext('2d');
+  const drawOnce = () => renderStageFrame(ctx, state.angle, state.theme);
+  const syncUi = () => syncUiState(state);
+  const motion = makeMotionController(state, drawOnce);
+
+  createModeButtons(state, () => { syncUi(); drawOnce(); });
+  createQuestButtons(state, syncUi);
+  populateClients(state, syncUi);
+  wireGlbInput();
+  document.getElementById('copyBtn').onclick = () => navigator.clipboard?.writeText(document.getElementById('blueprintOut').textContent);
+  document.getElementById('themeToggle').onclick = () => {
+    state.theme = state.theme === 'light' ? 'vespers' : 'light';
+    document.documentElement.dataset.theme = state.theme;
+    drawOnce();
+  };
+  syncUi();
+  wireMotionToggle(state, motion, drawOnce);
 }
 
 if (typeof document !== 'undefined') startGame();

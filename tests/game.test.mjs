@@ -44,16 +44,19 @@ test('worker serves health, quests, blueprint, and strict CSP asset headers', as
 test('wrangler config and static HTML satisfy observability, origin, motion, and word rules', () => {
   const cfg = JSON.parse(readFileSync(join(ROOT, 'game/wrangler.jsonc'), 'utf8'));
   assert.equal(cfg.name, 'website-crafter-game');
+  assert.equal(cfg.assets.run_worker_first, true);
   assert.equal(cfg.observability.traces.enabled, true);
   assert.equal(cfg.account_id, undefined);
 
   const html = readFileSync(join(ROOT, 'game/public/index.html'), 'utf8');
   assert.ok(html.includes('Pause motion'));
+  assert.ok(html.includes('<code>webseidon.glb</code>'));
+  assert.doesNotMatch(html, /`/);
   assert.doesNotMatch(html, /https?:\/\//i);
   assert.doesNotMatch(html, /[–—]/);
 });
 
-test('parseGlbHeader inspects a valid glTF 2.0 binary header cleanly', () => {
+test('parseGlbHeader inspects valid glTF binaries and rejects corrupt headers', () => {
   const json = Buffer.from(JSON.stringify({ meshes: [{ primitives: [{ indices: 0 }] }], accessors: [{ count: 9 }] }));
   const buf = new ArrayBuffer(20 + json.length);
   const view = new DataView(buf);
@@ -65,4 +68,10 @@ test('parseGlbHeader inspects a valid glTF 2.0 binary header cleanly', () => {
   new Uint8Array(buf, 20).set(json);
   const info = parseGlbHeader(buf);
   assert.deepEqual(info, { version: 2, bytes: buf.byteLength, meshes: 1, tris: 3 });
+
+  view.setUint32(16, 0x12345678, true);
+  assert.throws(() => parseGlbHeader(buf), /Missing glTF JSON chunk/);
+  view.setUint32(16, 0x4e4f534a, true);
+  view.setUint32(12, 99999, true);
+  assert.throws(() => parseGlbHeader(buf), /Corrupt glTF JSON chunk length/);
 });
