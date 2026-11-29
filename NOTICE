@@ -1,5 +1,5 @@
-Website Crafter
-Copyright 2026 The Website Crafter Authors. Published by SoulCraft-Org.
+Webseidon (formerly Website Crafter)
+Copyright 2026 The Webseidon Authors. Published by SoulCraft-Org.
 
 The code, starters and documents in this repository are licensed under the Apache License,
 Version 2.0 (LICENSE).
@@ -7,7 +7,7 @@ Version 2.0 (LICENSE).
 The SoulCraft name, logo, characters and art are not licensed here and stay reserved.
 Section 6 of the License grants no permission to use the Licensor's trade names, trademarks,
 service marks or product names, except to describe the origin of the Work. `game/` holds the
-Website Crafter showcase UI (the Webseidon character name and art stay reserved); no SoulCraft
+Webseidon showcase UI (the Webseidon character name and art stay reserved); no SoulCraft
 character or art is in `templates/` or `plugin/skills/`. A site you craft from `templates/`
 carries your own name and your own art.
 

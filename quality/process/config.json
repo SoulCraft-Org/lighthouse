@@ -1,5 +1,5 @@
 {
-  "comment": "Website Crafter Process page config (Git Crafter templates/process/config.json; keys: actions/pages/action.yml). Uses all 13 Git Crafter library maps, Compute Crafter spend map, Codysseus guard/decide/equip/publish/visibility/desktop-clients maps, and Website Crafter own media/stage/reveal/open maps.",
+  "comment": "Webseidon Process page config (Git Crafter templates/process/config.json; keys: actions/pages/action.yml). Uses all 13 Git Crafter library maps, Compute Crafter spend map, Codysseus guard/decide/equip/publish/visibility/desktop-clients maps, and Webseidon own media/stage/reveal/open maps.",
   "repos": [
     "website-crafter"
   ],
@@ -489,7 +489,7 @@
     "ci",
     "testing"
   ],
-  "heading": "Website Crafter",
+  "heading": "Webseidon",
   "collector": "Git Crafter actions/pages",
   "nav": [
     {

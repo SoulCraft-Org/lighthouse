@@ -1,6 +1,6 @@
 name: pages
 
-# Website Crafter's Quality, Speed and Consumption page and Process page, built by Git Crafter's
+# Webseidon's Quality, Speed and Consumption page and Process page, built by Git Crafter's
 # actions/pages at v7.2.0 and deployed to GitHub Pages. Pull requests build previews and run the privacy
 # gate; pushes to main publish to GitHub Pages.
 on:

@@ -1,6 +1,6 @@
 # Privacy
 
-Website Crafter runs locally inside your desktop coding client and publishes only sanitized Quality and Process metrics via CI.
+Webseidon runs locally inside your desktop coding client and publishes only sanitized Quality and Process metrics via CI.
 
 | Surface | What it reads | What leaves the machine |
 |---|---|---|

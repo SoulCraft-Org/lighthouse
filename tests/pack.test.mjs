@@ -59,7 +59,7 @@ test("maps/README.md: each map's section lists its steps in order, with each rul
   }
 });
 
-test("quality/process/config.json keeps Website Crafter's four maps equal to maps/*.json", () => {
+test("quality/process/config.json keeps Webseidon's four maps equal to maps/*.json", () => {
   const own = json('quality/process/config.json').maps.filter((m) => m && !('use' in m));
   assert.deepEqual(own.map((m) => m.id), MAPS);
   for (const m of own) assert.deepEqual(m, pack[m.id], m.id);

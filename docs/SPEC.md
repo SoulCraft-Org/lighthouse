@@ -1,6 +1,6 @@
-# website-crafter spec
+# Webseidon spec
 
-Website Crafter ships a desktop-app-agnostic plugin plus copyable starters. It enforces page roles, start-up JavaScript budgets, same-origin links, pausable motion, clean copy, and staged shipping.
+Webseidon ships a desktop-app-agnostic plugin plus copyable starters. It enforces page roles, start-up JavaScript budgets, same-origin links, pausable motion, clean copy, and staged shipping.
 
 | Row | Spec |
 |---|---|
@@ -10,7 +10,7 @@ Website Crafter ships a desktop-app-agnostic plugin plus copyable starters. It e
 | Interfaces | Seven skills (`craft-site`, `prompt-fibo`, `prompt-ltx`, `prompt-meshy`, `prompt-voice`, `site-preview`, `stage`), four Playwright specs, `guards.py`, and `tools/*.py` |
 | Verification | Run `check_plugin.py --self-test`, `check_plugin.py`, `voice_lint.sh`, `guards.py --self-test`, `export_public.py --self-test`, `tests/engine.sh`, and `tests/privacy.test.mjs` |
 | Fixture CI | Standard CI verifies `templates/tests/*.spec.ts` pass against `tests/fixture/good` and fail against `tests/fixture/bad` via `check-bad.mjs` |
-| Status | Preparing `v0.2.0` release off `main`: cross-platform installer (`tools/install.mjs`), Cloudflare game workflow (`.github/workflows/deploy-game.yml`), and `v0.1.1` baseline shipped |
+| Status | Shipped `v0.2.0` and PR `#49` (`webseidon.glb` lazy WebGL viewer on Cloudflare Workers); cutting `v0.2.1` with Webseidon rebrand and continuity docs |
 
 ```mermaid
 flowchart LR

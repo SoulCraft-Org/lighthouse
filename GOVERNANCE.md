@@ -1,6 +1,6 @@
 # Governance
 
-Website Crafter is maintained by `@SoulCraft-Org` under Apache-2.0. Changes land through signed, reviewed pull requests to `main`.
+Webseidon is maintained by `@SoulCraft-Org` under Apache-2.0. Changes land through signed, reviewed pull requests to `main`.
 
 ```mermaid
 flowchart LR

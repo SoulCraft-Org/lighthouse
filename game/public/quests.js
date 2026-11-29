@@ -1,4 +1,4 @@
-/** Supported desktop AI clients that drive Website Crafter in a repository. */
+/** Supported desktop AI clients that drive Webseidon in a repository. */
 export const DESKTOP_CLIENTS = [
   { id: 'antigravity', label: 'Antigravity', install: 'Plugin / agent skills auto-load from repository skills' },
   { id: 'claude', label: 'Claude Code', install: 'claude plugin marketplace add SoulCraft-Org/website-crafter && claude plugin install website-crafter@website-crafter' },
@@ -7,7 +7,7 @@ export const DESKTOP_CLIENTS = [
   { id: 'ollama', label: 'Ollama + Local', install: 'Pair open-weight coding model with templates/tests and hooks' },
 ];
 
-/** Four playable quests mirroring Website Crafter's Quality, Speed, Consumption, and SEO/AEO setup. */
+/** Four playable quests mirroring Webseidon's Quality, Speed, Consumption, and SEO/AEO setup. */
 export const QUESTS = [
   {
     id: 'design',
