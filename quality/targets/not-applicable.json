@@ -78,5 +78,15 @@
     "id": "tests.e2e_shard_p50",
     "drop": true,
     "goal_source": "Off: CI runs Playwright in one standard job rather than sharded jobs. Reversal: delete the entry when CI splits Playwright across shards."
+  },
+  {
+    "id": "tests.e2e_routes",
+    "drop": true,
+    "goal_source": "Off: this repository ships Playwright specs for adopter sites tested against tests/fixture/ rather than serving src/pages/ routes directly. Reversal: delete the entry when site routes are added under src/pages/."
+  },
+  {
+    "id": "practices.skills_without_lift",
+    "drop": true,
+    "goal_source": "Off: baseline lift awaits the owner running claude plugin eval (never fabricated). Reversal: delete the entry once quality/evals/website-crafter.{haiku,sonnet,opus}.json reports exist."
   }
 ]

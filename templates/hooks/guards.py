@@ -62,6 +62,7 @@ def repo_path(path, root):
 
 
 def generated(event, data, root):
+    """Block hand edits to files matching generated glob patterns."""
     rel = repo_path((event.get("tool_input") or {}).get("file_path") or "", root)
     for i, g in enumerate(data["generated"]):
         if glob_re(g["glob"]).fullmatch(rel):
@@ -70,6 +71,7 @@ def generated(event, data, root):
 
 
 def staging(event):
+    """Block broad git add calls instead of explicit path staging."""
     quoted = lambda m: m.group(0) if (m.group(1) if m.group(1) is not None else m.group(2)) in PATHSPECS else '""'
     bare = re.sub(r'"([^"]*)"|\'([^\']*)\'', quoted, (event.get("tool_input") or {}).get("command") or "")
     for i, (_, pattern, why) in enumerate(STAGING):
@@ -78,26 +80,40 @@ def staging(event):
     return "pass", "", None
 
 
-def deploy(event, data):
-    tool, given = event.get("tool_name") or "", event.get("tool_input") or {}
-    if tool == "Bash":
-        for segment in re.split(r"&&|\|\||[;|\n]", given.get("command") or ""):
-            words = segment.split()
-            for i, r in enumerate(data["deploy"]):
-                if (re.search(r["pattern"].replace("{wrangler}", WRANGLER), segment)
-                        and not any(f in words for f in r.get("unless", []))
-                        and all(f in words for f in r.get("only_with", []))):
-                    return "ask", r["why"], ("deploy", i)
-        return "pass", "", None
+def _bash_deploy_hit(command, rules):
+    """Return matching rule index and reason for a shell deploy command, else None."""
+    for segment in re.split(r"&&|\|\||[;|\n]", command):
+        words = segment.split()
+        for i, r in enumerate(rules):
+            pat = r["pattern"].replace("{wrangler}", WRANGLER)
+            if (re.search(pat, segment)
+                    and not any(f in words for f in r.get("unless", []))
+                    and all(f in words for f in r.get("only_with", []))):
+                return i, r["why"]
+    return None
+
+
+def _tool_deploy_hit(tool, given, rules):
+    """Return matching rule index and reason for a non-Bash tool call, else None."""
     name = tool.rsplit("__", 1)[-1]
-    for i, r in enumerate(data["tools"]):
+    for i, r in enumerate(rules):
         safe = r.get("unless_input") or {}
-        if re.search(r["pattern"], name) and not (safe and all(re.search(rx, str(given.get(k) or "")) for k, rx in safe.items())):
-            return "ask", r["why"], ("tools", i)
-    return "pass", "", None
+        if re.search(r["pattern"], name):
+            if not safe or not all(re.search(rx, str(given.get(k) or "")) for k, rx in safe.items()):
+                return i, r["why"]
+    return None
+
+
+def deploy(event, data):
+    """Ask before running a deploy command or mutating MCP tool."""
+    tool, given = event.get("tool_name") or "", event.get("tool_input") or {}
+    hit = _bash_deploy_hit(given.get("command") or "", data["deploy"]) if tool == "Bash" else _tool_deploy_hit(tool, given, data["tools"])
+    kind = "deploy" if tool == "Bash" else "tools"
+    return ("ask", hit[1], (kind, hit[0])) if hit else ("pass", "", None)
 
 
 def judge(mode, event, data, root):
+    """Dispatch one hook event to the matching guard mode."""
     if mode == "generated":
         return generated(event, data, root)
     if mode == "staging":
@@ -105,27 +121,34 @@ def judge(mode, event, data, root):
     return deploy(event, data)
 
 
+def _sample_event(sample):
+    """Convert one guards.json self-test sample into a normalized tool event."""
+    if "path" in sample:
+        return {"tool_name": "Edit", "tool_input": {"file_path": "/repo/" + sample["path"]}}
+    if "tool" in sample:
+        return {"tool_name": sample["tool"], "tool_input": sample.get("input", {})}
+    return {"tool_name": "Bash", "tool_input": {"command": sample["command"]}}
+
+
+def _coverage_gaps(data, hit):
+    """Return error messages for any defined guard rule missing a passing sample."""
+    every = {(k, i) for k in ("generated", "deploy", "tools") for i in range(len(data[k]))}
+    every |= {("staging", i) for i in range(len(STAGING))}
+    return [f"{k} rule {STAGING[i][0] if k == 'staging' else i} has no sample that hits it" for k, i in sorted(every - hit)]
+
+
 def self_test():
+    """Run every staging and guards.json sample and ensure full rule coverage."""
     data = json.loads((HERE / "guards.json").read_text(encoding="utf-8"))
     cases = [("staging", {"tool_name": "Bash", "tool_input": {"command": c}}, want) for c, want in STAGING_SAMPLES]
-    for s in data["samples"]:
-        if "path" in s:
-            event = {"tool_name": "Edit", "tool_input": {"file_path": "/repo/" + s["path"]}}
-        elif "tool" in s:
-            event = {"tool_name": s["tool"], "tool_input": s.get("input", {})}
-        else:
-            event = {"tool_name": "Bash", "tool_input": {"command": s["command"]}}
-        cases.append((s["guard"], event, s["expect"]))
+    cases += [(s["guard"], _sample_event(s), s["expect"]) for s in data["samples"]]
     wrong, hit = [], set()
     for mode, event, want in cases:
         got, _, rule = judge(mode, event, data, "/repo")
         hit.add(rule)
         if got != want:
             wrong.append(f"{mode}: {json.dumps(event['tool_input'])} was {got}, not {want}")
-    every = {(k, i) for k in ("generated", "deploy", "tools") for i in range(len(data[k]))}
-    every |= {("staging", i) for i in range(len(STAGING))}
-    name = lambda k, i: STAGING[i][0] if k == "staging" else i
-    wrong += [f"{k} rule {name(k, i)} has no sample that hits it" for k, i in sorted(every - hit)]
+    wrong += _coverage_gaps(data, hit)
     for line in wrong:
         print(f"::error::{line}")
     print(f"guards self-test: {len(cases)} samples, {'PASS' if not wrong else 'FAIL'}")
@@ -133,6 +156,7 @@ def self_test():
 
 
 def main(argv):
+    """CLI entrypoint reading PreToolUse hook events from stdin."""
     mode = argv[1] if len(argv) > 1 else ""
     if mode == "--self-test":
         return self_test()

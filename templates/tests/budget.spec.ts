@@ -32,21 +32,27 @@ for (const path of PAGES) {
 
   test(`${path} starts on ${START_UP_JS_BYTES} bytes of JavaScript or less (gzip)`, async ({ page, request, baseURL }) => {
     await page.goto(path, { waitUntil: "domcontentloaded" });
-    const html = await page.content();
     const base = new URL(path, baseURL);
     let total = 0;
     const queue: URL[] = [];
-    for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
-      if (/type="application\/(ld\+)?json"/.test(m[1])) continue;
-      const src = /\bsrc="([^"]+)"/.exec(m[1])?.[1];
-      if (src) queue.push(new URL(src, base));
-      else total += gzipSync(m[2]).length;
+    const scripts = await page.evaluate(() =>
+      Array.from(document.querySelectorAll("script"), (el) => ({
+        type: el.getAttribute("type") ?? "",
+        src: el.getAttribute("src") ?? "",
+        text: el.textContent ?? "",
+      })),
+    );
+    for (const script of scripts) {
+      if (/^application\/(ld\+)?json$/i.test(script.type)) continue;
+      if (script.src) queue.push(new URL(script.src, base));
+      else total += gzipSync(script.text).length;
     }
     // A script the page preloads is start-up code too: rel="modulepreload", or rel="preload" with as="script".
-    for (const [tag] of html.matchAll(/<link\b[^>]*>/g)) {
-      const rel = /\brel="([^"]+)"/.exec(tag)?.[1] ?? "";
-      const href = /\bhref="([^"]+)"/.exec(tag)?.[1];
-      if (href && (rel === "modulepreload" || (rel === "preload" && /\bas="script"/.test(tag)))) queue.push(new URL(href, base));
+    const preloads = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('link[rel="modulepreload"], link[rel="preload"][as="script"]'), (el) => el.getAttribute("href") ?? ""),
+    );
+    for (const href of preloads) {
+      if (href) queue.push(new URL(href, base));
     }
     const seen = new Set<string>();
     while (queue.length) {

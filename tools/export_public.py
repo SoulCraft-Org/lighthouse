@@ -33,6 +33,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def glob_re(glob):
+    """Compile a repo-relative glob pattern to a regex."""
     out = re.escape(glob).replace(r"\*\*", "\0").replace(r"\*", "[^/]*").replace(r"\?", "[^/]")
     return re.compile(out.replace("\0", ".*"))
 
@@ -84,13 +85,9 @@ def findings(path, data, rules):
     return found
 
 
-def export(src, dst, allow, rules, dry_run=False):
-    """(exit code, lines to print). Writes NEW only when nothing is refused."""
-    if dst.exists() and any(dst.iterdir()):
-        return 2, [f"{dst} is not empty: export into a new folder"]
-    globs = [glob_re(g) for g in allow["paths"]]
-    entries = [(m, p) for m, p in tracked(src) if any(g.fullmatch(p) for g in globs)]
-    chosen, blobs, bad = [p for _, p in entries], {}, []
+def _scan_entries(src, entries, rules):
+    """Collect allowed file blobs and return (blobs, findings)."""
+    blobs, bad = {}, []
     for mode, p in entries:
         bad += path_findings(p, rules)
         why = kind(src, mode, p)
@@ -99,66 +96,102 @@ def export(src, dst, allow, rules, dry_run=False):
             continue
         blobs[p] = (src / p).read_bytes()
         bad += findings(p, blobs[p], rules)
-    if bad:
-        return 1, bad + [f"export_public: refused, {len(bad)} findings in {len(chosen)} files; nothing was written"]
-    if dry_run:
-        return 0, chosen + [f"export_public: {len(chosen)} files would be copied"]
+    return blobs, bad
+
+
+def _write_repo(dst, chosen, blobs):
+    """Write copied blobs into dst and initialize an empty git repo."""
     for p in chosen:
         (dst / p).parent.mkdir(parents=True, exist_ok=True)
         (dst / p).write_bytes(blobs[p])
     subprocess.run(["git", "init", "-q", str(dst)], check=True)
+
+
+def export(src, dst, allow, rules, dry_run=False):
+    """(exit code, lines to print). Writes NEW only when nothing is refused."""
+    if dst.exists() and any(dst.iterdir()):
+        return 2, [f"{dst} is not empty: export into a new folder"]
+    globs = [glob_re(g) for g in allow["paths"]]
+    entries = [(m, p) for m, p in tracked(src) if any(g.fullmatch(p) for g in globs)]
+    chosen = [p for _, p in entries]
+    blobs, bad = _scan_entries(src, entries, rules)
+    if bad:
+        return 1, bad + [f"export_public: refused, {len(bad)} findings in {len(chosen)} files; nothing was written"]
+    if dry_run:
+        return 0, chosen + [f"export_public: {len(chosen)} files would be copied"]
+    _write_repo(dst, chosen, blobs)
     return 0, [f"export_public: {len(chosen)} files copied to {dst}, with git init and nothing committed"]
 
 
+def _seed_test_repo(tmp, mail, key):
+    """Create a temporary source repo holding bad and binary fixtures for self_test."""
+    site = Path(tmp, "site")
+    Path(tmp, "outside.txt").write_text("private, outside the repo\n", encoding="utf-8")
+    texts = {
+        "src/index.html": "<p>Write to hello@example.com</p>\n",
+        "src/config.js": f'export const key = "{key}";\n',
+        "src/contact.md": f"Mail {mail}\n",
+        "src/notes.md": "Built in " + "/Us" + "ers/someone/site\n",
+        f"src/team/{mail}.md": "A clean page whose name holds an address\n",
+        "docs/private.md": f"Not on the allow list {mail}\n",
+    }
+    logo = b"\x89PNG\r\n\x1a\n\xff" + mail.encode()   # binary_ok: copied unscanned, address bytes and all
+    blobs = {"public/logo.png": logo, "public/brochure.pdf": b"%PDF-1.7\n\xff\xfe"}
+    for p, text in texts.items():
+        (site / p).parent.mkdir(parents=True, exist_ok=True)
+        (site / p).write_text(text, encoding="utf-8")
+    for p, data in blobs.items():
+        (site / p).parent.mkdir(parents=True, exist_ok=True)
+        (site / p).write_bytes(data)
+    (site / "src/link.md").symlink_to(Path("..", "..", "outside.txt"))
+    git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
+    subprocess.run(["git", "init", "-q", str(site)], check=True)
+    subprocess.run(git + ["-C", str(site), "add", *texts, *blobs, "src/link.md"], check=True)
+    subprocess.run(git + ["-C", str(site), "commit", "-q", "-m", "seed"], check=True)
+    (site / "local.env").write_text("TOKEN=untracked\n", encoding="utf-8")
+    return site, logo, git
+
+
+def _check_clean_copy(site, out, allow, rules, logo, mail, git):
+    """Remove refusing files and verify clean export + non-empty target refusal."""
+    for p in ("src/config.js", "src/contact.md", "src/notes.md", "src/link.md", f"src/team/{mail}.md", "public/brochure.pdf"):
+        subprocess.run(git + ["-C", str(site), "rm", "-q", p], check=True)
+    subprocess.run(git + ["-C", str(site), "commit", "-q", "-m", "clean"], check=True)
+    code2, _ = export(site, out, allow, rules)
+    copied = sorted(str(p.relative_to(out)) for p in out.rglob("*") if p.is_file() and ".git" not in p.parts)
+    clean = (code2 == 0 and copied == ["public/logo.png", "src/index.html"] and (out / ".git").is_dir()
+             and (out / "public/logo.png").read_bytes() == logo)
+    again, _ = export(site, out, allow, rules)
+    return clean, again == 2
+
+
+def _check_refusals(site, out, allow, rules, key, mail):
+    """Verify export refuses secret/PII inputs without leaking matched values or writing out."""
+    code, lines = export(site, out, allow, rules)
+    want = ["src/config.js:1: aws-key", "src/contact.md:1: email", "src/notes.md:1: home-path",
+            "src/link.md: a symlink", "src/team/<email>: email in its path", "public/brochure.pdf: binary"]
+    matches = all(any(line.startswith(prefix) for line in lines) for prefix in want)
+    redacted = all(key not in line and mail not in line for line in lines)
+    return code == 1 and not out.exists() and matches and redacted
+
+
 def self_test():
+    """Run export_public verification over refusing, clean, and non-empty repos."""
     rules = json.loads((HERE / "export_rules.json").read_text(encoding="utf-8"))
     key = "AK" + "IA" + "Q" * 16            # built here, so this file never holds a key-shaped string
     mail = "me" + "@" + "realsite.io"
-    git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
     with tempfile.TemporaryDirectory() as tmp:
-        site, out = Path(tmp, "site"), Path(tmp, "out")
-        Path(tmp, "outside.txt").write_text("private, outside the repo\n", encoding="utf-8")
-        texts = {
-            "src/index.html": "<p>Write to hello@example.com</p>\n",
-            "src/config.js": f'export const key = "{key}";\n',
-            "src/contact.md": f"Mail {mail}\n",
-            "src/notes.md": "Built in " + "/Us" + "ers/someone/site\n",
-            f"src/team/{mail}.md": "A clean page whose name holds an address\n",
-            "docs/private.md": f"Not on the allow list {mail}\n",
-        }
-        logo = b"\x89PNG\r\n\x1a\n\xff" + mail.encode()   # binary_ok: copied unscanned, address bytes and all
-        blobs = {"public/logo.png": logo, "public/brochure.pdf": b"%PDF-1.7\n\xff\xfe"}
-        for p, text in texts.items():
-            Path(site, p).parent.mkdir(parents=True, exist_ok=True)
-            Path(site, p).write_text(text, encoding="utf-8")
-        for p, data in blobs.items():
-            Path(site, p).parent.mkdir(parents=True, exist_ok=True)
-            Path(site, p).write_bytes(data)
-        Path(site, "src/link.md").symlink_to(Path("..", "..", "outside.txt"))   # a tracked link to a file outside
-        subprocess.run(["git", "init", "-q", str(site)], check=True)
-        subprocess.run(git + ["-C", str(site), "add", *texts, *blobs, "src/link.md"], check=True)
-        subprocess.run(git + ["-C", str(site), "commit", "-q", "-m", "seed"], check=True)
-        Path(site, "local.env").write_text("TOKEN=untracked\n", encoding="utf-8")
-        allow = {"paths": ["src/**", "public/**"]}
-        code, lines = export(site, out, allow, rules)
-        want = ["src/config.js:1: aws-key", "src/contact.md:1: email", "src/notes.md:1: home-path", "src/link.md: a symlink",
-                "src/team/<email>: email in its path", "public/brochure.pdf: binary"]
-        refused = (code == 1 and not out.exists() and all(any(l.startswith(w) for l in lines) for w in want)
-                   and not any(key in l or mail in l for l in lines))
-        for p in ("src/config.js", "src/contact.md", "src/notes.md", "src/link.md", f"src/team/{mail}.md", "public/brochure.pdf"):
-            subprocess.run(git + ["-C", str(site), "rm", "-q", p], check=True)
-        subprocess.run(git + ["-C", str(site), "commit", "-q", "-m", "clean"], check=True)
-        code2, _ = export(site, out, allow, rules)
-        copied = sorted(str(p.relative_to(out)) for p in out.rglob("*") if p.is_file() and ".git" not in p.parts)
-        clean = (code2 == 0 and copied == ["public/logo.png", "src/index.html"] and (out / ".git").is_dir()
-                 and (out / "public/logo.png").read_bytes() == logo)
-        again, _ = export(site, out, allow, rules)
-    ok = refused and clean and again == 2
-    print(f"export_public self-test: refused {refused}, clean copy {clean}, not-empty refused {again == 2}: {'PASS' if ok else 'FAIL'}")
+        site, logo, git = _seed_test_repo(tmp, mail, key)
+        out, allow = Path(tmp, "out"), {"paths": ["src/**", "public/**"]}
+        refused = _check_refusals(site, out, allow, rules, key, mail)
+        clean, again_refused = _check_clean_copy(site, out, allow, rules, logo, mail, git)
+    ok = refused and clean and again_refused
+    print(f"export_public self-test: refused {refused}, clean copy {clean}, not-empty refused {again_refused}: {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 
 
 def main(argv):
+    """CLI entrypoint for exporting allow-listed public files cleanly."""
     if argv[1:] == ["--self-test"]:
         return self_test()
     ap = argparse.ArgumentParser(description="Copy allow-listed files into a fresh public repo, or nothing.")

@@ -1,7 +1,7 @@
 name: Feature
 description: "A scoped feature or integration from an accepted idea or roadmap item."
 title: "Area: feature summary"
-type: Feature
+type: Task
 body:
   - type: textarea
     id: table

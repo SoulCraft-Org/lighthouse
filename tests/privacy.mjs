@@ -59,6 +59,17 @@ export function textProblems(text, names = [], terms = null) {
   return found;
 }
 
+// Returns key paths for private-term hits across top-level keys and metrics.
+function privateTermLocations(run, terms) {
+  const inMetrics = Object.entries(run?.metrics ?? {})
+    .filter(([, m]) => terms.test(JSON.stringify(m)))
+    .map(([id, m]) => `metric ${terms.test(id) ? '(id)' : id} (${termPaths(m, terms).slice(0, 4).join(', ')})`);
+  const inRoot = Object.entries(run ?? {})
+    .filter(([k, v]) => k !== 'metrics' && terms.test(JSON.stringify(v)))
+    .map(([k]) => `key ${terms.test(k) ? '(key)' : k}`);
+  return [...inMetrics, ...inRoot];
+}
+
 // Evaluates a collected metrics JSON object for CI mode and privacy hygiene.
 export function privacyProblems(run, { localIds = new Set(), names = [], terms = null } = {}) {
   const found = [];
@@ -68,10 +79,7 @@ export function privacyProblems(run, { localIds = new Set(), names = [], terms =
   }
   const text = textProblems(JSON.stringify(run), names, terms);
   if (text.includes('private term')) {
-    const where = [
-      ...Object.entries(run?.metrics ?? {}).filter(([, m]) => terms.test(JSON.stringify(m))).map(([id, m]) => `metric ${terms.test(id) ? '(id)' : id} (${termPaths(m, terms).slice(0, 4).join(', ')})`),
-      ...Object.entries(run ?? {}).filter(([k, v]) => k !== 'metrics' && terms.test(JSON.stringify(v))).map(([k]) => `key ${terms.test(k) ? '(key)' : k}`),
-    ];
+    const where = privateTermLocations(run, terms);
     if (where.length) found.push(`private term in ${where.slice(0, 8).join(', ')}`);
   }
   return [...found, ...text];
@@ -81,12 +89,11 @@ export function privacyProblems(run, { localIds = new Set(), names = [], terms =
 export function termPaths(value, terms, path = '') {
   if (typeof value === 'string') return terms.test(value) ? [`${path || '(value)'} at ${value.search(terms)} of ${value.length}`] : [];
   if (value === null || typeof value !== 'object') return [];
-  const out = [];
-  for (const [k, v] of Array.isArray(value) ? value.map((v, i) => [i, v]) : Object.entries(value)) {
-    const p = Array.isArray(value) ? `${path}[${k}]` : `${path ? path + '.' : ''}${terms.test(k) ? '(key)' : k}`;
-    out.push(...termPaths(v, terms, p));
-  }
-  return out;
+  const entries = Array.isArray(value) ? value.map((v, i) => [i, v]) : Object.entries(value);
+  return entries.flatMap(([k, v]) => {
+    const seg = Array.isArray(value) ? `${path}[${k}]` : `${path ? path + '.' : ''}${terms.test(k) ? '(key)' : k}`;
+    return termPaths(v, terms, seg);
+  });
 }
 
 // Finds the nearest preceding element id in HTML where a private term occurred.

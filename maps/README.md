@@ -1,20 +1,13 @@
 # Process maps
 
-Four Process maps for a website, in the format of Git Crafter's [library maps](https://github.com/SoulCraft-Org/git-crafter/blob/main/pages/maps/README.md). Each step names its tools, a rule and one metric on your Quality page. A site repo adds them as a pack: [pack.json](../pack.json) adds no tab of its own, so every step scores a metric on the six tabs of the [quality starter](../templates/quality/README.md).
+Four Process maps matching [Git Crafter](https://github.com/SoulCraft-Org/git-crafter/blob/main/pages/maps/README.md). Pin `SoulCraft-Org/website-crafter@<sha>` in `quality/config.json`, then add `use:` entries in `quality/process/config.json`.
 
 ```mermaid
 flowchart LR
-  K[maps/*.json<br/>this pack] -->|packs: owner/repo@sha| Q[quality/config.json]
-  Q --> R[Git Crafter's library<br/>with the pack's maps beside it]
-  P[quality/process/config.json<br/>use: media, stage, reveal, open] --> R
-  R --> D[Your Process page]
+  K[maps/*.json] -->|packs: sha| Q[quality/config.json]
+  P[quality/process/config.json] --> D[Process page]
+  Q --> D
 ```
-
-| Step | Do |
-| --- | --- |
-| 1 | In `quality/config.json`, add `"packs": ["SoulCraft-Org/website-crafter@<40-hex sha>"]`, a commit of `main` that holds `maps/`. A tag or a branch is refused, because a pack runs in CI |
-| 2 | In `quality/process/config.json`, add `{ "use": "media" }` and the others to `maps` |
-| 3 | Push. Git Crafter's `actions/pages` checks the pack out at that commit and draws each map |
 
 | Map | Steps | Reads the tabs | Needs |
 | --- | :-: | --- | --- |
@@ -48,8 +41,6 @@ A change to the site, from one build to private previews, a merge and the live p
 | Merge | Merge within minutes of all green. | `pull_requests.green_to_merge_minutes` |
 | Read live | A change is live only when the live page shows it; read it after each deploy. | `deploy.latest_lead_hours` |
 
-Read live scores `deploy.latest_lead_hours`, the hours from merge to the deploy that shipped it. That is a proxy for lead time: it shows the change shipped, not that the live page shows it. Reading the page stays a person's step.
-
 ## Reveal
 
 A page's first seconds, from first paint to its signature move.
@@ -75,16 +66,5 @@ A site's public code, from each change it takes to each contributor it answers.
 | Answer | Each issue closes by a merged fix or a reply within days. | `issues.latest_close_hours` |
 | Cost | A contribution's CI runs on free runners in minutes. | `issues.latest_fix_ci_minutes` |
 
-## Rules every map passes
+Validated by `tests/pack.test.mjs`.
 
-`tests/pack.test.mjs` runs Git Crafter's own checks at the commit `ci.yml` pins.
-
-| Rule | Checked by |
-| --- | --- |
-| An ideal of 25 words at most, and dated sources | `checkLibrary` |
-| 6 steps at most, each with tools, a rule, an https `rule_ref` and one metric | `checkLibrary`, `MAX_STEPS` |
-| A rule of 20 words at most | `checkLibrary` |
-| A step of each kind: quality, speed and consumption | `checkLibrary` |
-| No id a library map already has | `loadLibrary` |
-| Every step a metric on the website quality starter's page | `checkMaps`, in a site repo that pins this pack |
-| These tables match the map files | `tests/pack.test.mjs` |
