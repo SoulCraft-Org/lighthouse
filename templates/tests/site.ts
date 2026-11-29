@@ -27,6 +27,7 @@ export const WORDS = {
   block: [
     { id: "dash", pattern: "[\\u2013\\u2014]", why: "an en or em dash: use a comma, a colon or two sentences" },
     { id: "placeholder", pattern: "\\b(lorem ipsum|todo|tbd|fixme)\\b", why: "placeholder text left on the page" },
+    { id: "slop", pattern: "\\b(delve into|testament to|tapestry of|in today's fast-paced|game-changer|unlock the power of)\\b", why: "generic AI filler phrase" },
     // Case matters here: "nan" is a word, "NaN" is a number that never filled in.
     { id: "unfilled", pattern: "\\{\\{|\\}\\}|\\[object Object\\]|\\bNaN\\b", flags: "gu", why: "a template value that never filled in" },
   ] as { id: string; pattern: string; flags?: string; why: string }[],

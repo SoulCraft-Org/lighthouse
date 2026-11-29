@@ -29,6 +29,14 @@ Use `meshy-3d-generation` (`meshy-dev/meshy-3d-agent`) or the Meshy MCP tools to
 | Biped or quadruped | Auto-rigged in A/T pose facing `+Z` GLB | Inspect skin weights after rig |
 | Naga, winged, robed | Outside documented biped limbs (inferred) | Rig chest/arms as biped; build tail chains in Blender |
 
+## Post-Meshy cleanup
+
+| Step | Tool / Target | Action |
+| --- | --- | --- |
+| Mesh decimation | Blender or `gltf-transform optimize` (`< 25k` tris web target) | Reduce multi-million-triangle hero GLBs before bundling |
+| Modular props | Blender socket or Three.js hand-bone attach | Keep handheld staves or shields separate rather than fused |
+| Mesh hygiene | Inspect normals, A/T-pose symmetry, and `KTX2`/2K textures | Verify origin sits cleanly at feet (`y = 0`) before WebGL load |
+
 ## Your site's style block
 
 Put materials, brushwork, colour, and negative material words once in `<style block>` and replace it below:

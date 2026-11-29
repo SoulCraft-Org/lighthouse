@@ -19,7 +19,7 @@ flowchart LR
 | Step | Do |
 | --- | --- |
 | 1 Install | Add the marketplace (`claude plugin marketplace add SoulCraft-Org/website-crafter`) and install `website-crafter@website-crafter` |
-| 2 Copy | Into your site repo: [templates/tests](templates/tests/README.md) to `<site>/tests/e2e/`, [templates/hooks](templates/hooks/README.md) to `<site>/.claude/hooks/`, [templates/csp](templates/csp/README.md) to `<site>/tools/`, [templates/quality](templates/quality/README.md) to `<site>/quality/`, and [templates/process](templates/process/README.md) to `<site>/quality/process/` |
+| 2 Copy | Into your site repo: [templates/design](templates/design/README.md) to `<site>/DESIGN.md`, [templates/tests](templates/tests/README.md) to `<site>/tests/e2e/`, [templates/hooks](templates/hooks/README.md) to `<site>/.claude/hooks/`, [templates/csp](templates/csp/README.md) to `<site>/tools/`, [templates/quality](templates/quality/README.md) to `<site>/quality/`, and [templates/process](templates/process/README.md) to `<site>/quality/process/` |
 | 3 Craft | Plan each page role and signature move with `craft-site`, then say "stage this" before shipping |
 
 ## Folder map
