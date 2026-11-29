@@ -9,7 +9,8 @@
  */
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 function walkHtml(dir, out = []) {
   for (const name of readdirSync(dir).sort()) {
@@ -109,20 +110,25 @@ export function collectHashes(distDir) {
   return [...hashes].sort();
 }
 
-const args = process.argv.slice(2);
-const dist = args.includes('--dist') ? args[args.indexOf('--dist') + 1] : 'dist';
-const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : 'src/data/csp-hashes.json';
-const check = args.includes('--check');
-const computed = collectHashes(dist);
+function runCli(argv = process.argv.slice(2)) {
+  const dist = argv.includes('--dist') ? argv[argv.indexOf('--dist') + 1] : 'dist';
+  const out = argv.includes('--out') ? argv[argv.indexOf('--out') + 1] : 'src/data/csp-hashes.json';
+  const check = argv.includes('--check');
+  const computed = collectHashes(dist);
 
-if (check) {
-  const current = JSON.parse(readFileSync(out, 'utf8'));
-  if (JSON.stringify(current) !== JSON.stringify(computed)) {
-    console.error(`CSP hashes drifted: ${out} has ${current.length}, build emitted ${computed.length}.`);
-    process.exit(1);
+  if (check) {
+    const current = JSON.parse(readFileSync(out, 'utf8'));
+    if (JSON.stringify(current) !== JSON.stringify(computed)) {
+      console.error(`CSP hashes drifted: ${out} has ${current.length}, build emitted ${computed.length}.`);
+      process.exit(1);
+    }
+    console.log(`CSP script hashes verified (${computed.length} hashes).`);
+  } else {
+    writeFileSync(out, JSON.stringify(computed, null, 2) + '\n', 'utf8');
+    console.log(`Wrote ${computed.length} CSP script hashes to ${out}.`);
   }
-  console.log(`CSP script hashes verified (${computed.length} hashes).`);
-} else {
-  writeFileSync(out, JSON.stringify(computed, null, 2) + '\n', 'utf8');
-  console.log(`Wrote ${computed.length} CSP script hashes to ${out}.`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  runCli();
 }

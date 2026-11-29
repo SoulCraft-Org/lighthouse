@@ -24,14 +24,15 @@ Use open-weight speech models (`fishaudio/fish-speech` or Fish Audio S1 on Huggi
 | Encode mono or stereo MP3 (`128 kbps` CBR) | Compact `.mp3` | Keeps audio assets small under same-origin budgets |
 | Sample `48` RMS peak bins (`0..1`) | Sidecar `.json` | Renders accessible static SVG waveform bars with zero runtime analyser overhead |
 
-## Your site's voice block
+## Your site's style block
 
-Record timbre, pacing, and acoustic environment once in `<style block>`:
+Record timbre, pacing, and acoustic environment once in `<style block>` and replace it below:
 
 > `<style block>`
 
 ```text
-Example line: "[calm][warm] Every world begins with a single lantern and a steady hand."
+Style: <style block>
+Line: "[calm][warm] Every world begins with a single lantern and a steady hand."
 ```
 
 Sources (2026-11-29): `fishaudio/fish-speech` docs, FFmpeg loudnorm filter reference.
