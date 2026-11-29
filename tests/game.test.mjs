@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+
+import { parseGlbHeader } from '../game/public/app.js';
+import { INITIAL_STATE, QUESTS, buildBlueprint, computeScore, toggleQuest } from '../game/public/quests.js';
+import worker from '../game/src/worker.js';
+import { ROOT } from './lib.mjs';
+
+test('quests scoring and blueprint track all four prongs', () => {
+  assert.equal(QUESTS.length, 4);
+  assert.equal(computeScore(INITIAL_STATE.activeQuests).xp, 100);
+  const toggled = toggleQuest(INITIAL_STATE.activeQuests, 'design');
+  assert.equal(toggled.length, 3);
+  assert.equal(computeScore(toggled).xp, 75);
+  const plan = buildBlueprint({ client: 'claude', activeQuests: toggled });
+  assert.equal(plan.client.id, 'claude');
+  assert.equal(plan.steps.length, 3);
+  assert.ok(plan.siblings.gitCrafter.includes('GitHub'));
+});
+
+test('worker serves health, quests, blueprint, and strict CSP asset headers', async () => {
+  const health = await worker.fetch(new Request('https://example.org/api/health'));
+  assert.equal(health.status, 200);
+  const hJson = await health.json();
+  assert.equal(hJson.character, 'Webseidon');
+  assert.match(health.headers.get('content-security-policy'), /script-src 'self'/);
+
+  const bp = await worker.fetch(new Request('https://example.org/api/blueprint', {
+    method: 'POST',
+    body: JSON.stringify({ client: 'opencode', activeQuests: ['design', 'ship'] }),
+  }));
+  assert.equal(bp.status, 200);
+  assert.equal((await bp.json()).score.xp, 50);
+
+  const asset = await worker.fetch(new Request('https://example.org/'), {
+    ASSETS: { fetch: async () => new Response('<html></html>', { headers: { 'content-type': 'text/html' } }) },
+  });
+  assert.equal(asset.headers.get('x-content-type-options'), 'nosniff');
+  assert.match(asset.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+});
+
+test('wrangler config and static HTML satisfy observability, origin, motion, and word rules', () => {
+  const cfg = JSON.parse(readFileSync(join(ROOT, 'game/wrangler.jsonc'), 'utf8'));
+  assert.equal(cfg.name, 'website-crafter-game');
+  assert.equal(cfg.observability.traces.enabled, true);
+  assert.equal(cfg.account_id, undefined);
+
+  const html = readFileSync(join(ROOT, 'game/public/index.html'), 'utf8');
+  assert.ok(html.includes('Pause motion'));
+  assert.doesNotMatch(html, /https?:\/\//i);
+  assert.doesNotMatch(html, /[–—]/);
+});
+
+test('parseGlbHeader inspects a valid glTF 2.0 binary header cleanly', () => {
+  const json = Buffer.from(JSON.stringify({ meshes: [{ primitives: [{ indices: 0 }] }], accessors: [{ count: 9 }] }));
+  const buf = new ArrayBuffer(20 + json.length);
+  const view = new DataView(buf);
+  view.setUint32(0, 0x46546c67, true);
+  view.setUint32(4, 2, true);
+  view.setUint32(8, buf.byteLength, true);
+  view.setUint32(12, json.length, true);
+  view.setUint32(16, 0x4e4f534a, true);
+  new Uint8Array(buf, 20).set(json);
+  const info = parseGlbHeader(buf);
+  assert.deepEqual(info, { version: 2, bytes: buf.byteLength, meshes: 1, tris: 3 });
+});

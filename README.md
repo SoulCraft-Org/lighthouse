@@ -28,6 +28,7 @@ flowchart LR
 | --- | --- |
 | `plugin/` | Distributable plugin manifest and seven progressive skills ([plugin/README.md](plugin/README.md)) |
 | `templates/` | Copyable site starters for page tests, hooks, CSP hashing, Quality, Process, and docs ([page-roles](templates/page-roles.md), [art-record](templates/art-record.md), [pull-request](templates/pull-request.md)) |
+| `game/` | Playable in-repo Webseidon 3D site-crafting game and Cloudflare Workers config ([game/README.md](game/README.md)) |
 | `maps/` | Four Process maps (`media`, `stage`, `reveal`, `open`) pinned by [pack.json](pack.json) ([maps/README.md](maps/README.md)) |
 | `quality/` | This repository's live Quality, Speed, Consumption, and Process configuration |
 | `tools/` | Plugin validator, voice lint wrapper, and allow-listed public exporter ([tools/export_public.py](tools/export_public.py)) |
