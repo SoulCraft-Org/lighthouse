@@ -7,7 +7,9 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const ROOT = fileURLToPath(new URL('../', import.meta.url));
+// Reads a UTF-8 file relative to the repository root.
 export const read = (path) => readFileSync(join(ROOT, path), 'utf8');
+// Parses a JSON file relative to the repository root.
 export const json = (path) => JSON.parse(read(path));
 
 // A module of the engine, by its path in Git Crafter.

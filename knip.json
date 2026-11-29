@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "tests/*.mjs",
+    "tests/privacy.mjs",
+    "tests/fixture/check-bad.mjs",
+    "tests/fixture/playwright.config.ts",
+    "templates/tests/*.spec.ts",
+    "quality/score-log.mjs"
+  ],
+  "ignore": [
+    ".code-os-packs/**",
+    "quality/data/**",
+    "quality/dist/**",
+    "quality/process/**",
+    "tests/fixture/good/**",
+    "tests/fixture/bad/**"
+  ]
+}

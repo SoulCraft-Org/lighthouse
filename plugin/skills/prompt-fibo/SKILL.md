@@ -1,87 +1,62 @@
 ---
 name: prompt-fibo
-description: "How to prompt Bria FIBO 2.0 (text to image) well: its structured JSON caption (VGL), settings, the Space's quirks, and a style block each site fills in. Read before every FIBO render, still or concept, including concept pictures for image-to-3D (Meshy) or image-to-video (LTX)."
+description: "How to prompt Bria FIBO 2.0 text-to-image: structured VGL JSON schemas, Space settings, character turnaround framing, and a per-site style block. Read before every FIBO render."
 ---
 
 # Prompting FIBO 2.0
 
-FIBO is trained on long structured JSON captions, Bria's **VGL** (Visual Generation Language). A short text prompt
-works, but the Space sends it to Bria's prompt writer (`/v2/vgl/generate`), which rewrites it into JSON you did not
-choose. For exact control, write the JSON yourself and pass it as `json_prompt`.
+FIBO uses Bria's structured **VGL** JSON schema (`json_prompt`). Short text prompts get rewritten unpredictably by `/v2/vgl/generate`, so author JSON directly for repeatability.
 
-## The JSON (VGL)
+## VGL schema fields
 
-| Field | Required | Use it for |
-|---|---|---|
-| `short_description` | yes | The whole picture in one or two sentences, the subject and framing first ("Full-length …, head to tail tip in frame") |
-| `background_setting` | yes | The ground: `plain seamless light grey studio backdrop, no floor detail, no props` for a 3D reference |
-| `style_medium` | yes | "digital illustration, 3D game character concept", "photograph", … |
-| `artistic_style` | no | The style block below |
+| Field | Required | Purpose |
+| --- | --- | --- |
+| `short_description` | yes | Subject and framing first ("Full-length ..., head to tail tip in frame") |
+| `background_setting` | yes | Backdrop; use `plain seamless light grey studio backdrop` for 3D refs |
+| `style_medium` | yes | Medium such as `digital illustration, 3D game character concept` |
+| `artistic_style` | no | Single-line `<style block>` art direction |
 | `lighting` | yes | `{conditions, direction, shadows}` |
-| `aesthetics` | yes | `{composition, mood_atmosphere, color_palette: [[R,G,B], …]}` |
+| `aesthetics` | yes | `{composition, mood_atmosphere, color_palette}` |
 | `photographic_characteristics` | no | `{depth_of_field, focus, camera_angle, lens_focal_length}` |
-| `objects[]` | no | One entry per thing: `description`, `bounding_box [x,y,w,h]` (0 to 1), `shape_and_color`, `texture`, `appearance_details`, `relationship`, `orientation`; a person adds `age`, `gender`, `pose`, `expression`, `clothing`, `action` |
-| `context`, `text_render[]` | no | Purpose of the image; any lettering |
+| `objects[]` | no | Per-item `description`, `bounding_box [x,y,w,h]`, `shape_and_color`, `pose`, `relationship` |
+| `context`, `text_render[]` | no | Usage context and exact rendered lettering |
 
-The fields that steer most (inferred from the schema): `short_description`, `objects`, `style_medium`, `composition`.
+## Space settings (`briaai/Fibo-2.0-T2I` & Hugging Face Spaces)
 
-## Settings (`briaai/Fibo-2.0-T2I`, `/generate_image`)
+| Setting | Recommendation |
+| --- | --- |
+| Dimensions | Multiples of 16 near 1 MP (`832x1248` tall character, `1344x768` wide banner) |
+| Sampling | Draft at 30 steps, lock JSON + non-zero seed, final at 50 steps (`guidance 5.0`) |
+| `style` & Editing | Keep `style: None` for illustration; fix details afterwards in `briaai/Fibo-2.0-editing` |
 
-| Setting | Value |
-|---|---|
-| Size | Multiples of 16 near 1 MP. Tall figure: 832×1248. Wide scene: 1248×832 or 1344×768. Space sliders: width 832 to 1344, height 768 to 1248 |
-| Steps | Explore at 30; lock the JSON and seed; final at 50. Guidance is fixed at 5.0 |
-| Seed | Set it (`randomize=False`). 0 is rejected |
-| `style` | `None` for any illustration. The others (Boring Reality, Kodak Film, Hard Flash, Hazy / Dreamy, Lens Distortion) are photographic and swap the hidden negative |
-| Negative | Built in and hidden. Say what you want, positively, inside the JSON |
-| Editing | `briaai/Fibo-2.0-editing` (Edit Turbo, 4 steps, up to 4 references, optional mask) fixes a picture afterwards; it does not generate one |
+## Character & error checks
 
-## Characters for 3D or video
-
-- One subject, the whole body inside its `bounding_box` with margin on every side, for example `[0.18, 0.03, 0.64, 0.94]`.
-- `composition`: "centered, full-length, nothing cropped, margin on all sides". Tall canvas.
-- Plain light grey background, soft even light, faint shadows, deep focus: Meshy reads the picture literally.
-- A relaxed A-pose with arms off the body; props held clear of the body and inside the frame.
-- Name the anatomy in plain words. A naga is "a woman's upper body rising from a long coiled serpent tail", not "a siren".
-- Get the picture approved before any 3D or video spend.
-
-## Mistakes
-
-- A photographic `style` on an illustration. A wide canvas for a tall figure. Bounding boxes that touch the edges.
-- A stale `json_prompt` after changing the text prompt (the Space reuses the JSON box).
-- Stacks of "masterpiece, best quality" (Bria's docs advise against them).
-- Describing a creature by its name only ("siren", "naga") and hoping for the anatomy.
-- Leaving a hybrid's join open. "A serpent tail from the waist" gave a woman with two scaly leg-tails (2026-11-24).
-  Spell out where it joins and how many, in both `short_description` and the figure's `shape_and_color`, such as
-  `below the waist her body is one single thick serpent tail, one continuous snake body with no legs and no split, tapering to one tail tip`.
+| Rule | Why |
+| --- | --- |
+| Full-body margin (`[0.18, 0.03, 0.64, 0.94]`), A-pose, plain light grey | Prevents cropped meshes or baked shadows during Meshy/LTX follow-up |
+| Spell out anatomical joins explicitly in `short_description` and `objects[]` | Named creatures ("siren") split legs unless single continuous form is specified (2026-11-24) |
+| Clear stale `json_prompt` and omit "masterpiece" filler | Avoids Space JSON caching and conflicting token weights |
 
 ## Your site's style block
 
-Write your art direction once, in one line, and put it unchanged in `artistic_style` on every render. Replace the
-placeholder with yours; the example below keeps it:
+Keep original art direction once in `artistic_style`, preserving `<style block>` below:
 
-> `<style block>`: your art direction in one line, such as "flat vector illustration, thick clean outlines, warm two-colour palette"
+> `<style block>`: one-line palette, linework, and shading rule
 
-Original characters only, never one someone else owns. Your site's content limits apply.
-
-## Example: a naga for image-to-3D (832×1248, 50 steps, style None)
+## Example: full-length 3D concept (`832x1248`, 50 steps)
 
 ```json
-{"short_description": "Full-length original naga sea sorceress, head to tail tip fully in frame. Above the waist she is a woman; below the waist her body is one single thick serpent tail, one continuous snake body with no legs and no split, coiling once on the ground and tapering to one tail tip. A full coral-and-gold breastplate covers her chest and stomach; she holds a golden trident upright.",
+{
+ "short_description": "Full-length original naga sea sorceress, head to tail tip in frame, continuous single teal serpent tail below waist with no legs.",
  "background_setting": "plain seamless light grey studio backdrop, no floor detail, no props",
  "style_medium": "digital illustration, 3D game character concept",
  "artistic_style": "<style block>",
  "context": "character reference for image-to-3D",
- "lighting": {"conditions": "soft even studio light", "direction": "front, slightly above", "shadows": "faint, soft"},
- "aesthetics": {"composition": "centered, full-length, nothing cropped, margin on all sides", "mood_atmosphere": "calm, regal", "color_palette": [[0,150,160],[255,111,97],[230,190,70]]},
- "photographic_characteristics": {"depth_of_field": "deep, all in focus", "focus": "entire figure sharp", "camera_angle": "eye level", "lens_focal_length": "85mm"},
- "objects": [
-  {"description": "naga sorceress", "bounding_box": [0.18,0.03,0.64,0.94], "shape_and_color": "human torso joined at the waist to one single continuous teal snake body (no legs, no hips, never two tails) that coils once on the ground and tapers to a single tip", "texture": "hand-painted scales", "orientation": "facing viewer", "pose": "arms slightly away from the body, A-pose", "clothing": "full coral-and-gold breastplate covering chest and stomach, ornate pauldrons", "expression": "serene", "gender": "female"},
-  {"description": "golden trident", "bounding_box": [0.74,0.05,0.12,0.85], "shape_and_color": "polished gold", "relationship": "held in her right hand"}]}
+ "lighting": {"conditions": "soft even studio light", "direction": "front above", "shadows": "faint"},
+ "aesthetics": {"composition": "centered, full-length, margin on all sides", "mood_atmosphere": "calm, regal", "color_palette": [[0,150,160],[255,111,97],[230,190,70]]},
+ "photographic_characteristics": {"depth_of_field": "deep", "focus": "entire figure sharp", "camera_angle": "eye level", "lens_focal_length": "85mm"},
+ "objects": [{"description": "sorceress", "bounding_box": [0.18,0.03,0.64,0.94], "shape_and_color": "continuous single teal serpent body below human waist", "pose": "A-pose"}]
+}
 ```
 
-## Sources (read 2026-11-24)
-
-The Space code of `briaai/Fibo-2.0-T2I` (`app.py`, `styles.py`, `bria_api.py`) and `briaai/Fibo-2.0-editing`;
-github.com/Bria-AI/FIBO README; docs.bria.ai `vgl.md`, `image-generation-best-practices.md`,
-`whats-new/fibo-2.md`. The model cards are gated and were not read. Marked "inferred" where no source said it.
+Sources (2026-11-24): `briaai/Fibo-2.0-T2I`, `briaai/Fibo-2.0-editing`, `docs.bria.ai`.

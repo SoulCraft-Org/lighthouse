@@ -34,6 +34,7 @@ class Unreadable(Exception):
 
 
 def load(path):
+    """Load and parse a JSON file under the plugin root."""
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
@@ -42,6 +43,7 @@ def load(path):
 
 # A skill's front matter as a mapping, None when there is none, or the YAML error's first line as a string.
 def front(text):
+    """Extract YAML frontmatter from a SKILL.md string."""
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     if not m:
         return None
@@ -52,40 +54,59 @@ def front(text):
     return meta if isinstance(meta, dict) else "it is not a mapping of keys"
 
 
+def _check_skill(root, skill):
+    """Validate front matter for one SKILL.md file."""
+    meta, rel = front(skill.read_text(encoding="utf-8")), skill.relative_to(root)
+    if meta is None:
+        return [f"{rel} has no front matter"]
+    if isinstance(meta, str):
+        return [f"{rel}: front matter is not valid YAML ({meta}); quote a value that holds ': '"]
+    if meta.get("name") != skill.parent.name:
+        return [f"{rel}: name {meta.get('name')!r} is not its folder's"]
+    desc = meta.get("description")
+    if not isinstance(desc, str) or not 0 < len(desc) <= LIMIT:
+        return [f"{rel}: description is empty or over {LIMIT} characters"]
+    return []
+
+
+def _check_manifest(root, name, source, entry):
+    """Check one plugin manifest against its marketplace entry."""
+    manifest = load(root / source / ".claude-plugin" / "plugin.json")
+    bad = []
+    if manifest.get("name") != name:
+        bad.append(f"plugin {name!r}: plugin.json names {manifest.get('name')!r}")
+    for key in ("version", "license"):
+        if key in entry and key in manifest and entry[key] != manifest[key]:
+            bad.append(f"plugin {name!r}: {key} differs from plugin.json")
+    return bad
+
+
+def _check_entry(root, entry):
+    """Validate one plugin entry from marketplace.json and all of its skills."""
+    name, source = entry.get("name", ""), entry.get("source", "")
+    bad = [] if KEBAB.match(name) else [f"plugin {name!r} is not kebab-case"]
+    if not isinstance(source, str) or not source.startswith("./") or ".." in source:
+        return bad + [f"plugin {name!r}: source {source!r} must start with ./ and hold no .."]
+    bad += _check_manifest(root, name, source, entry)
+    skills = sorted((root / source / "skills").glob("*/SKILL.md"))
+    if not skills:
+        return bad + [f"plugin {name!r} has no skills/<name>/SKILL.md"]
+    return bad + [msg for skill in skills for msg in _check_skill(root, skill)]
+
+
 def findings(root):
+    """Return marketplace, manifest, and skill frontmatter findings under root."""
     market = load(root / ".claude-plugin" / "marketplace.json")
     bad = [f"marketplace.json has no {k}" for k in ("name", "plugins") if not market.get(k)]
     if not (market.get("owner") or {}).get("name"):
         bad.append("marketplace.json has no owner.name")
     for entry in market.get("plugins") or []:
-        name, source = entry.get("name", ""), entry.get("source", "")
-        if not KEBAB.match(name):
-            bad.append(f"plugin {name!r} is not kebab-case")
-        if not isinstance(source, str) or not source.startswith("./") or ".." in source:
-            bad.append(f"plugin {name!r}: source {source!r} must start with ./ and hold no ..")
-            continue
-        manifest = load(root / source / ".claude-plugin" / "plugin.json")
-        if manifest.get("name") != name:
-            bad.append(f"plugin {name!r}: plugin.json names {manifest.get('name')!r}")
-        bad += [f"plugin {name!r}: {k} differs from plugin.json" for k in ("version", "license")
-                if k in entry and k in manifest and entry[k] != manifest[k]]
-        skills = sorted((root / source / "skills").glob("*/SKILL.md"))
-        if not skills:
-            bad.append(f"plugin {name!r} has no skills/<name>/SKILL.md")
-        for skill in skills:
-            meta, rel = front(skill.read_text(encoding="utf-8")), skill.relative_to(root)
-            if meta is None:
-                bad.append(f"{rel} has no front matter")
-            elif isinstance(meta, str):
-                bad.append(f"{rel}: front matter is not valid YAML ({meta}); quote a value that holds ': '")
-            elif meta.get("name") != skill.parent.name:
-                bad.append(f"{rel}: name {meta.get('name')!r} is not its folder's")
-            elif not isinstance(meta.get("description"), str) or not 0 < len(meta["description"]) <= LIMIT:
-                bad.append(f"{rel}: description is empty or over {LIMIT} characters")
+        bad += _check_entry(root, entry)
     return bad
 
 
 def self_test():
+    """Run check_plugin verification over seeded good, bad, and unquoted frontmatter repos."""
     def seed(dir, skill_name, plugin_name, description="d"):
         (dir / ".claude-plugin").mkdir(parents=True)
         (dir / ".claude-plugin" / "marketplace.json").write_text(json.dumps(
@@ -107,6 +128,7 @@ def self_test():
 
 
 def main(argv):
+    """CLI entrypoint for checking marketplace, manifest, and skill front matter."""
     if yaml is None:
         print("::error::could not check: PyYAML is not installed; run pip install -r tools/requirements.txt")
         return 2
