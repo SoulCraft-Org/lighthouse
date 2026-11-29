@@ -15,7 +15,7 @@ flowchart LR
 | 1 | Set up the [quality starter](../quality/README.md) first: every step here reads one of its tabs, and its `packs` pin supplies the pack's maps |
 | 2 | Copy `config.json` to `<your repo>/quality/process/config.json` |
 | 3 | Replace the placeholders below |
-| 4 | Push. Git Crafter's `pages.yml` draws the page with `pages: process quality` |
+| 4 | Push. Git Crafter's `pages.yml` draws both pages with built-in automatic failover across free pools and subsidized lanes (`ci-overflow.yml` and Compute Crafter `Auto-failover`) |
 
 ## Placeholders
 
