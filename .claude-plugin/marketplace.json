@@ -1,5 +1,5 @@
 {
-  "name": "website-crafter",
+  "name": "webseidon",
   "description": "Webseidon: craft fast, accessible websites across desktop AI clients from one plugin.",
   "owner": {
     "name": "SoulCraft-Org",
@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "website-crafter",
+      "name": "webseidon",
       "source": "./plugin",
       "description": "The method for a fast, quiet website: each page one role and one signature move, a start-up JavaScript budget, no third-party requests, motion a pause stills, a words lint, and stage before ship.",
       "category": "development",

@@ -4,9 +4,9 @@ Use the channels below to ask questions, report bugs, or propose new starter rul
 
 | Channel | Use it for | Link |
 |---|---|---|
-| Discussions Q&A | Setup help, skill usage, and starter customization | [Q&A Discussions](https://github.com/SoulCraft-Org/website-crafter/discussions/categories/q-a) |
-| Discussions Ideas | New page checks, media prompt skills, or integrations | [Ideas Discussions](https://github.com/SoulCraft-Org/website-crafter/discussions/categories/ideas) |
-| Issue Tracker | Reproducible bugs in `plugin/`, `templates/`, or `tools/` | [New Issue](https://github.com/SoulCraft-Org/website-crafter/issues/new/choose) |
+| Discussions Q&A | Setup help, skill usage, and starter customization | [Q&A Discussions](https://github.com/SoulCraft-Org/webseidon/discussions/categories/q-a) |
+| Discussions Ideas | New page checks, media prompt skills, or integrations | [Ideas Discussions](https://github.com/SoulCraft-Org/webseidon/discussions/categories/ideas) |
+| Issue Tracker | Reproducible bugs in `plugin/`, `templates/`, or `tools/` | [New Issue](https://github.com/SoulCraft-Org/webseidon/issues/new/choose) |
 | Private Security | Vulnerabilities or secret leaks (never file publicly) | [SECURITY.md](SECURITY.md) |
 
 ## Self-checks before opening an issue

@@ -5,7 +5,7 @@
     "near": 0.5,
     "goal_source": "The host sets the ceiling: GitHub Pages sends Strict-Transport-Security and none of the other three headers on the live page (HEAD read 2026-11-25, matching compute-crafter/quality/targets/security.json). Reversal: delete goal, near and this source when served behind Cloudflare or a host setting all four headers.",
     "params": {
-      "site_url": "https://soulcraft-org.github.io/website-crafter/"
+      "site_url": "https://soulcraft-org.github.io/webseidon/"
     }
   }
 ]

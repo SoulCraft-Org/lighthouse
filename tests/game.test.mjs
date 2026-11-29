@@ -44,7 +44,7 @@ test('worker serves health, quests, blueprint, and strict CSP asset headers', as
 
 test('wrangler config and static HTML satisfy observability, origin, motion, and word rules', () => {
   const cfg = JSON.parse(readFileSync(join(ROOT, 'game/wrangler.jsonc'), 'utf8'));
-  assert.equal(cfg.name, 'website-crafter-game');
+  assert.equal(cfg.name, 'webseidon-game');
   assert.equal(cfg.assets.run_worker_first, true);
   assert.equal(cfg.observability.traces.enabled, true);
   assert.equal(cfg.account_id, undefined);
@@ -52,6 +52,8 @@ test('wrangler config and static HTML satisfy observability, origin, motion, and
   const html = readFileSync(join(ROOT, 'game/public/index.html'), 'utf8');
   assert.ok(html.includes('Pause motion'));
   assert.ok(html.includes('<code>webseidon.glb</code>'));
+  assert.ok(html.includes('/assets/webseidon-icon.png'));
+  assert.ok(html.includes('id="prongMeters"'));
   assert.doesNotMatch(html, /`/);
   assert.doesNotMatch(html, /https?:\/\//i);
   assert.doesNotMatch(html, /[–—]/);

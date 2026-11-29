@@ -40,12 +40,12 @@ test('installSkills supports dry-run without writes, full install, and idempoten
     assert.equal(dry.dryRun, true);
     assert.equal(dry.skillsCount, 7);
     assert.ok(dry.copied >= 7);
-    assert.equal(existsSync(join(home, '.agents', 'skills', 'website-crafter')), false);
+    assert.equal(existsSync(join(home, '.agents', 'skills', 'webseidon')), false);
 
     const applied = installSkills({ home });
     assert.equal(applied.skillsCount, 7);
-    assert.ok(existsSync(join(home, '.agents', 'skills', 'website-crafter', 'craft-site', 'SKILL.md')));
-    assert.ok(existsSync(join(home, '.agents', 'skills', 'website-crafter', 'prompt-meshy', 'SKILL.md')));
+    assert.ok(existsSync(join(home, '.agents', 'skills', 'webseidon', 'craft-site', 'SKILL.md')));
+    assert.ok(existsSync(join(home, '.agents', 'skills', 'webseidon', 'prompt-meshy', 'SKILL.md')));
 
     const again = installSkills({ home });
     assert.equal(again.copied, 0);

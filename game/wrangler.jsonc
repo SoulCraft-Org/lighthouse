@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "website-crafter-game",
+  "name": "webseidon-game",
   "main": "./src/worker.js",
   "compatibility_date": "2026-11-29",
   "assets": {

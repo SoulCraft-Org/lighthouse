@@ -5,8 +5,15 @@
 //
 // Exit 0 clean, 1 findings, 2 usage error.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { extname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+const BINARY_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.ico', '.mp4', '.webm', '.glb', '.woff', '.woff2']);
+
+/** Return true when a dist file should be scanned as UTF-8 text rather than skipped as binary media. */
+export function isTextAsset(filePath) {
+  return !BINARY_EXT.has(extname(filePath).toLowerCase());
+}
 
 const HOME_PATHS = [/\/Users\/[A-Za-z0-9._-]+/g, /\/home\/(?!runner\b)[A-Za-z0-9._-]+/g, /[A-Za-z]:(?:\\)+Users(?:\\)+[A-Za-z0-9._-]+/g, /-Users-(?!<user>)[A-Za-z0-9_]+/g];
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
@@ -138,6 +145,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   const found = privacyProblems(run, { localIds, names, terms });
   for (const page of pages) {
+    if (!isTextAsset(page)) continue;
     const html = readFileSync(page, 'utf8');
     for (const f of textProblems(html, names, terms)) found.push(`${page}: ${f}${f === 'private term' ? ` (${termWhere(html, terms)})` : ''}`);
   }
