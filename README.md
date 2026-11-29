@@ -47,7 +47,6 @@ Live CI telemetry from [Webseidon Quality](https://soulcraft-org.github.io/webse
 | **1 Install Skills (Free)** | `node tools/install.mjs --dry-run` then `node tools/install.mjs` | Writes `~/.agents/skills/webseidon` safely (`claude plugin marketplace add SoulCraft-Org/webseidon`) |
 | **2 Copy Starters** | `node tools/install.mjs --scaffold <site>` | Copies `DESIGN.md`, Playwright specs, guard hooks, CSP hashes, Quality, and Process configs |
 | **3 Deploy 3D Worker** | [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/SoulCraft-Org/webseidon/tree/main/game) | Launches the stateless `webseidon-game` Worker and `webseidon.glb` stage |
-| **Webseidon Pro (`$99`)** | Signed macOS `.pkg` installer built from release tags (`webseidon-pro`) | Zero locked features; identical open-source engine ([NOTICE](NOTICE)) |
 
 ## Folder map
 
