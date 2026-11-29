@@ -10,7 +10,7 @@ Website Crafter ships a desktop-app-agnostic plugin plus copyable starters. It e
 | Interfaces | Seven skills (`craft-site`, `prompt-fibo`, `prompt-ltx`, `prompt-meshy`, `prompt-voice`, `site-preview`, `stage`), four Playwright specs, `guards.py`, and `tools/*.py` |
 | Verification | Run `check_plugin.py --self-test`, `check_plugin.py`, `voice_lint.sh`, `guards.py --self-test`, `export_public.py --self-test`, `tests/engine.sh`, and `tests/privacy.test.mjs` |
 | Fixture CI | Standard CI verifies `templates/tests/*.spec.ts` pass against `tests/fixture/good` and fail against `tests/fixture/bad` via `check-bad.mjs` |
-| Status | Preparing `v0.1.1` release off `main`; W7 Quality/Process pages live; R4 community files, W8 score fixes, and SHA-256 CSP hasher merged as of 2026-11-29 |
+| Status | Preparing `v0.2.0` release off `main`: cross-platform installer (`tools/install.mjs`), Cloudflare game workflow (`.github/workflows/deploy-game.yml`), and `v0.1.1` baseline shipped |
 
 ```mermaid
 flowchart LR
@@ -31,9 +31,10 @@ flowchart LR
 | `plugin/skills/` | Seven portable agent skills (`craft-site`, `prompt-fibo`, `prompt-ltx`, `prompt-meshy`, `prompt-voice`, `site-preview`, `stage`) |
 | `templates/tests/*.spec.ts` | Start-up budget, same-origin requests, pausable motion, and word lint checks |
 | `templates/hooks/guards.py` | Hook rule evaluator and self-test harness |
-| `tools/` | Manifest/frontmatter check, voice lint wrapper, and public repo exporter |
+| `tools/` | Cross-platform setup CLI (`tools/install.mjs`), manifest/frontmatter check, voice lint wrapper, and public repo exporter |
 | `game/` | Interactive in-repo 3D site-crafting game and Cloudflare Worker (`game/README.md`) |
 | `.github/workflows/ci.yml` | Short checks, standard fixture Playwright tests, and pinned Git Crafter version |
+| `.github/workflows/deploy-game.yml` | Game unit tests, keyless Wrangler dry-run on PRs, and Cloudflare Workers deploy on `main` |
 
 ## Out of scope
 

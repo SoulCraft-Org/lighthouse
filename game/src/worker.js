@@ -42,7 +42,7 @@ async function handleBlueprint(request) {
 
 function routeApi(pathname, request) {
   if (pathname === '/api/health') {
-    return jsonResponse({ ok: true, character: INITIAL_STATE.character, pronunciation: INITIAL_STATE.pronunciation, version: '0.1.1' });
+    return jsonResponse({ ok: true, character: INITIAL_STATE.character, pronunciation: INITIAL_STATE.pronunciation, version: '0.2.0' });
   }
   if (pathname === '/api/quests') {
     return jsonResponse({ quests: QUESTS, defaults: INITIAL_STATE, score: computeScore(INITIAL_STATE.activeQuests) });
