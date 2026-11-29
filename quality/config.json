@@ -1,0 +1,34 @@
+{
+  "comment": "Website Crafter's own Quality, Speed and Consumption config: all 13 Git Crafter tabs, Compute Crafter's Credits tab, and Codysseus's 9 core consumer tabs. Packs are pinned by 40-hex commit SHA. Local-only metrics automatically stay not measured in CI and are verified absent by tests/privacy.mjs. Keys: Git Crafter quality/CONFIG.md.",
+  "name": "Website Crafter",
+  "tabs": [
+    "code",
+    "documentation",
+    "issues",
+    "pull-requests",
+    "discussions",
+    "actions",
+    "projects",
+    "security",
+    "dependabot",
+    "scanning",
+    "insights",
+    "settings",
+    "pages",
+    ["credits", "Credits"],
+    ["desktop-clients", "Desktop clients"],
+    ["claude", "Claude"],
+    ["claude-settings", "Claude settings"],
+    ["desktop-app", "Claude desktop app"],
+    ["blockers", "Blockers"],
+    ["tokens", "Tokens"],
+    ["instructions", "Instructions"],
+    ["practices", "Best practices"],
+    ["visibility", "Visibility"]
+  ],
+  "packs": [
+    "SoulCraft-Org/compute-crafter@d6b01c2b8e9163ab4720e8ef20b2984bcafda85c",
+    "SoulCraft-Org/codysseus@73e6fcfbfc1278026b53448b58dd5556b2dcc8f2"
+  ],
+  "targets": "quality/targets"
+}

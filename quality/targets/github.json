@@ -1,0 +1,52 @@
+[
+  {
+    "id": "issues.open_bugs",
+    "params": {
+      "repo": "SoulCraft-Org/website-crafter",
+      "project_title": "Website Crafter",
+      "review_paths": [
+        "**/*.mjs",
+        "**/*.js",
+        "**/*.ts",
+        "**/*.py",
+        "**/*.sh",
+        "**/*.json",
+        ".github/workflows/**",
+        "plugin/**",
+        "templates/**",
+        "maps/**"
+      ]
+    }
+  },
+  {
+    "id": "issues.area_labeled",
+    "params": {
+      "area_labels": [
+        "area: plugin",
+        "area: starters",
+        "area: maps",
+        "area: quality",
+        "area: ci",
+        "area: docs"
+      ]
+    }
+  },
+  {
+    "id": "security.threat_model_current",
+    "params": {
+      "threat_model": "THREAT-MODEL.md",
+      "threat_model_covers": [
+        "tools",
+        "templates/hooks",
+        "plugin",
+        ".github/workflows"
+      ],
+      "threat_model_grace_days": 7
+    }
+  },
+  {
+    "id": "security.claude_review_share",
+    "drop": true,
+    "goal_source": "Off: this repo uses independent codysseus-reviewer subagent reviews at head SHA rather than the paid Claude GitHub App review bot (Codysseus zero-overage policy, AGENTS.md). Reversal: delete entry if the Claude App is enabled."
+  }
+]
