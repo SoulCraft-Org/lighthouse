@@ -21,37 +21,86 @@ function walkHtml(dir, out = []) {
   return out;
 }
 
+const NON_EXECUTABLE_TYPES = new Set(['application/ld+json', 'application/json', 'importmap']);
+
+function advanceWhile(str, pos, pred) {
+  while (pos < str.length && pred(str[pos])) pos++;
+  return pos;
+}
+
+function readQuotedValue(tag, i) {
+  const quote = tag[i];
+  const end = advanceWhile(tag, i + 1, (ch) => ch !== quote);
+  return [tag.slice(i + 1, end), end < tag.length ? end + 1 : end];
+}
+
+function readAttrValue(tag, i) {
+  const ch = tag[i];
+  if (ch === '"' || ch === "'") return readQuotedValue(tag, i);
+  const end = advanceWhile(tag, i, (c) => !/[\s>]/.test(c));
+  return [tag.slice(i, end), end];
+}
+
+function readAttrPair(tag, i) {
+  const endKey = advanceWhile(tag, i, (c) => !/[\s=/>]/.test(c));
+  const key = tag.slice(i, endKey).toLowerCase();
+  let next = advanceWhile(tag, endKey, (c) => /\s/.test(c));
+  if (tag[next] !== '=') return [key, '', next];
+  next = advanceWhile(tag, next + 1, (c) => /\s/.test(c));
+  const [val, after] = readAttrValue(tag, next);
+  return [key, val, after];
+}
+
 function parseAttrs(tag) {
   const attrs = Object.create(null);
-  let i = 0;
-  while (i < tag.length && !/\s/.test(tag[i])) i++;
+  let i = advanceWhile(tag, 0, (c) => !/\s/.test(c));
   while (i < tag.length) {
-    while (i < tag.length && /[\s/]/.test(tag[i])) i++;
+    i = advanceWhile(tag, i, (c) => /[\s/]/.test(c));
     if (i >= tag.length) break;
-    const ks = i;
-    while (i < tag.length && !/[\s=/>]/.test(tag[i])) i++;
-    const key = tag.slice(ks, i).toLowerCase();
-    while (i < tag.length && /\s/.test(tag[i])) i++;
-    let val = '';
-    if (tag[i] === '=') {
-      i++;
-      while (i < tag.length && /\s/.test(tag[i])) i++;
-      const q = tag[i];
-      if (q === '"' || q === "'") {
-        i++;
-        const vs = i;
-        while (i < tag.length && tag[i] !== q) i++;
-        val = tag.slice(vs, i);
-        if (tag[i] === q) i++;
-      } else {
-        const vs = i;
-        while (i < tag.length && !/[\s>]/.test(tag[i])) i++;
-        val = tag.slice(vs, i);
-      }
-    }
+    const [key, val, next] = readAttrPair(tag, i);
     if (key) attrs[key] = val;
+    i = next;
   }
   return attrs;
+}
+
+function nextQuoteState(ch, quote) {
+  if (quote) return ch === quote ? '' : quote;
+  return ch === '"' || ch === "'" ? ch : '';
+}
+
+function findTagEnd(html, start) {
+  let quote = '';
+  for (let i = start; i < html.length; i++) {
+    const ch = html[i];
+    if (!quote && ch === '>') return i;
+    quote = nextQuoteState(ch, quote);
+  }
+  return -1;
+}
+
+function closeTagBounds(lower, html, gt) {
+  const close = lower.indexOf('</script', gt + 1);
+  if (close === -1) return null;
+  const closeEnd = html.indexOf('>', close + 8);
+  return closeEnd === -1 ? null : [close, closeEnd];
+}
+
+function isExecutable(attrs) {
+  const type = (attrs.type ?? '').trim().toLowerCase();
+  return !Object.hasOwn(attrs, 'src') && !NON_EXECUTABLE_TYPES.has(type);
+}
+
+function readScriptAt(html, lower, start) {
+  const next = lower[start + 7];
+  if (next && !/[\s/>]/.test(next)) return { body: '', pos: start + 7 };
+  const gt = findTagEnd(html, start + 7);
+  const bounds = gt === -1 ? null : closeTagBounds(lower, html, gt);
+  if (!bounds) return null;
+  const [close, closeEnd] = bounds;
+  const attrs = parseAttrs(html.slice(start + 1, gt));
+  const body = isExecutable(attrs) ? html.slice(gt + 1, close) : '';
+  return { body, pos: closeEnd + 1 };
 }
 
 /** Extract executable inline script bodies from HTML using case-insensitive ASCII slices. */
@@ -62,37 +111,10 @@ export function inlineScripts(html) {
   while (pos < html.length) {
     const start = lower.indexOf('<script', pos);
     if (start === -1) break;
-    const next = lower[start + 7];
-    if (next && !/[\s/>]/.test(next)) {
-      pos = start + 7;
-      continue;
-    }
-    let gt = start + 7;
-    let quote = '';
-    while (gt < html.length) {
-      const ch = html[gt];
-      if (quote) {
-        if (ch === quote) quote = '';
-      } else if (ch === '"' || ch === "'") {
-        quote = ch;
-      } else if (ch === '>') {
-        break;
-      }
-      gt++;
-    }
-    if (gt >= html.length) break;
-    const close = lower.indexOf('</script', gt + 1);
-    if (close === -1) break;
-    const closeEnd = html.indexOf('>', close + 8);
-    if (closeEnd === -1) break;
-    const attrs = parseAttrs(html.slice(start + 1, gt));
-    const type = (attrs.type ?? '').trim().toLowerCase();
-    const isJson = type === 'application/ld+json' || type === 'application/json' || type === 'importmap';
-    if (!Object.hasOwn(attrs, 'src') && !isJson) {
-      const body = html.slice(gt + 1, close);
-      if (body.length > 0) out.push(body);
-    }
-    pos = closeEnd + 1;
+    const hit = readScriptAt(html, lower, start);
+    if (!hit) break;
+    if (hit.body.length > 0) out.push(hit.body);
+    pos = hit.pos;
   }
   return out;
 }
