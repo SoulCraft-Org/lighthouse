@@ -7,10 +7,10 @@ Website Crafter ships a desktop-app-agnostic plugin plus copyable starters. It e
 | Purpose | Package website engineering rules as progressive skills and starters for external site repos (`README.md`) |
 | Inputs | Built site pages, `templates/*/config.json`, `templates/hooks/guards.json`, `maps/*.json`, and `tools/export_rules.json` |
 | Outputs | Installable plugin `website-crafter@website-crafter`, four starter folders, four Process maps, and allow-listed public exports |
-| Interfaces | Six skills (`craft-site`, `prompt-fibo`, `prompt-ltx`, `prompt-meshy`, `site-preview`, `stage`), four Playwright specs, `guards.py`, and `tools/*.py` |
+| Interfaces | Seven skills (`craft-site`, `prompt-fibo`, `prompt-ltx`, `prompt-meshy`, `prompt-voice`, `site-preview`, `stage`), four Playwright specs, `guards.py`, and `tools/*.py` |
 | Verification | Run `check_plugin.py --self-test`, `check_plugin.py`, `voice_lint.sh`, `guards.py --self-test`, `export_public.py --self-test`, `tests/engine.sh`, and `tests/privacy.test.mjs` |
 | Fixture CI | Standard CI verifies `templates/tests/*.spec.ts` pass against `tests/fixture/good` and fail against `tests/fixture/bad` via `check-bad.mjs` |
-| Status | Released `v0.1.0`; W7 Quality/Process pages live; R4 open-repo community files and W8 score tuning active as of 2026-11-29 |
+| Status | Preparing `v0.1.1` release off `main`; W7 Quality/Process pages live; R4 community files, W8 score fixes, and SHA-256 CSP hasher merged as of 2026-11-29 |
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,7 @@ flowchart LR
 | File | Defines |
 |---|---|
 | `AGENTS.md` | Build commands, DCO shipping rules, brand neutrality, and writing constraints |
-| `plugin/skills/` | Six portable agent skills (`craft-site`, `prompt-fibo`, `prompt-ltx`, `prompt-meshy`, `site-preview`, `stage`) |
+| `plugin/skills/` | Seven portable agent skills (`craft-site`, `prompt-fibo`, `prompt-ltx`, `prompt-meshy`, `prompt-voice`, `site-preview`, `stage`) |
 | `templates/tests/*.spec.ts` | Start-up budget, same-origin requests, pausable motion, and word lint checks |
 | `templates/hooks/guards.py` | Hook rule evaluator and self-test harness |
 | `tools/` | Manifest/frontmatter check, voice lint wrapper, and public repo exporter |
