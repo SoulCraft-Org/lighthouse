@@ -1,6 +1,6 @@
 ---
 name: stage
-description: "Stage a website change as private previews the owner reviews before it ships, one per changed page, plus a hub that links them. Then ship it: commit by path, open a pull request, let CI test it, merge to deploy, and read the live page. Use it for any change a visitor will see, for stage this, show me the site, or ship it."
+description: "Stage website changes as private per-page previews, then commit, open a pull request, pass CI, deploy, and verify live routes. Use when preparing a visitor-facing change for review or shipping it."
 ---
 
 # Stage, then ship

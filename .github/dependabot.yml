@@ -18,6 +18,9 @@ updates:
       interval: weekly
     cooldown:
       default-days: 14
+    groups:
+      pip:
+        patterns: ["*"]
   # @playwright/test, which the page tests run on in CI.
   - package-ecosystem: npm
     directory: /

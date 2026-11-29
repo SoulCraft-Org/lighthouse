@@ -1,0 +1,19 @@
+name: Feature
+description: "A scoped feature or integration from an accepted idea or roadmap item."
+title: "Area: feature summary"
+type: Feature
+body:
+  - type: textarea
+    id: table
+    attributes:
+      label: Scope
+      description: "A table with these rows: Who, Need, Change, Done when. Add a diagram where helpful."
+      placeholder: |
+        | Field | Value |
+        |---|---|
+        | Who | site author or contributor |
+        | Need | |
+        | Change | |
+        | Done when | |
+    validations:
+      required: true

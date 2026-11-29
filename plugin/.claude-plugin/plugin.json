@@ -1,5 +1,6 @@
 {
   "name": "website-crafter",
+  "displayName": "Website Crafter",
   "version": "0.1.0",
   "description": "Craft your own website with Claude: page roles, a start-up budget, same-origin pages, pausable motion, a words lint and staging before ship.",
   "author": {
@@ -8,6 +9,11 @@
   },
   "homepage": "https://github.com/SoulCraft-Org/website-crafter",
   "repository": "https://github.com/SoulCraft-Org/website-crafter",
+  "icon": "./icon.svg",
+  "documentationUrl": "https://github.com/SoulCraft-Org/website-crafter/blob/main/plugin/README.md",
+  "supportUrl": "https://github.com/SoulCraft-Org/website-crafter/blob/main/SUPPORT.md",
+  "privacyPolicyUrl": "https://github.com/SoulCraft-Org/website-crafter/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/SoulCraft-Org/website-crafter/blob/main/LICENSE",
   "license": "Apache-2.0",
   "keywords": ["website", "web-performance", "accessibility", "static-site", "playwright"]
 }

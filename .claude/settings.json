@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "enabledPlugins": {
+    "website-crafter@website-crafter": true
+  },
+  "extraKnownMarketplaces": {
+    "website-crafter": {
+      "source": {
+        "source": "github",
+        "repo": "SoulCraft-Org/website-crafter"
+      },
+      "autoUpdate": true
+    }
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git push *--force*)",
+      "Bash(git push * -f*)",
+      "Bash(git push -f*)",
+      "Bash(git reset *--hard*)"
+    ]
+  }
+}

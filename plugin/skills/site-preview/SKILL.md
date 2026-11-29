@@ -1,8 +1,6 @@
 ---
 name: site-preview
-description: "Build the site and serve the build on a port of its own. Walk every page through the real DOM the way a visitor would, with screenshots at two widths and in both themes. Use it only when asked to preview or review the site; it is the review step, not a check between tasks."
-disable-model-invocation: true
-user-invocable: true
+description: "Build and serve a site locally, then inspect rendered pages through Playwright across two viewport widths and light/dark themes. Use when asked to preview or visually review a built site before shipping."
 ---
 
 # Preview the site
