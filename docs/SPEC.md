@@ -6,7 +6,7 @@ Website Crafter ships a desktop-app-agnostic plugin plus copyable starters. It e
 |---|---|
 | Purpose | Package website engineering rules as progressive skills and starters for external site repos (`README.md`) |
 | Inputs | Built site pages, `templates/*/config.json`, `templates/hooks/guards.json`, `maps/*.json`, and `tools/export_rules.json` |
-| Outputs | Installable plugin `website-crafter@website-crafter`, four starter folders, four Process maps, and allow-listed public exports |
+| Outputs | Installable plugin `website-crafter@website-crafter`, six starter folders, four Process maps, and allow-listed public exports |
 | Interfaces | Seven skills (`craft-site`, `prompt-fibo`, `prompt-ltx`, `prompt-meshy`, `prompt-voice`, `site-preview`, `stage`), four Playwright specs, `guards.py`, and `tools/*.py` |
 | Verification | Run `check_plugin.py --self-test`, `check_plugin.py`, `voice_lint.sh`, `guards.py --self-test`, `export_public.py --self-test`, `tests/engine.sh`, and `tests/privacy.test.mjs` |
 | Fixture CI | Standard CI verifies `templates/tests/*.spec.ts` pass against `tests/fixture/good` and fail against `tests/fixture/bad` via `check-bad.mjs` |

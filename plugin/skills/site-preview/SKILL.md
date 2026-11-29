@@ -30,5 +30,7 @@ flowchart LR
 | Read each page against its role and its signature move | The craft-site skill's rule 1: one job, one move |
 | A screenshot is evidence, not a verdict | Say what you saw on which page and at which width |
 | Where your rules keep browsers off this machine, walk the pages in CI or a cloud session | Your compute rules say where a browser runs |
+| Check Core Web Vitals and `axe` WCAG rules alongside screenshots | Catches LCP regressions, contrast failures, and unlabeled controls early |
+| Audit copy against `DESIGN.md` tokens and `words.spec.ts` slop checks | Ensures typography, palette, and crisp plain copy hold before staging |
 
 After the list, use the `stage` skill to show the owner the pages.
