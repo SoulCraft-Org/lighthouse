@@ -30,7 +30,11 @@
         <div class="xp-box" id="xpBadge">Site XP: 100 / 100</div>
       </div>
 
-      <canvas id="stageCanvas" width="460" height="260" aria-label="Interactive Webseidon 3D island and trident stage"></canvas>
+      <div class="stage-wrap">
+        <canvas id="stageCanvas" width="460" height="300" aria-label="Interactive Webseidon 3D character and trident stage"></canvas>
+        <canvas id="stage2dCanvas" width="460" height="300" hidden aria-label="Webseidon 2D Trident fallback stage"></canvas>
+        <p class="muted stage-hint">Drag horizontally or vertically to inspect Webseidon in 3D.</p>
+      </div>
 
       <div class="mode-row" id="modeButtons" role="group" aria-label="3D view modes"></div>
 

@@ -15,15 +15,15 @@ flowchart LR
 | `wrangler.jsonc` | Cloudflare Workers static assets + observability config | Runs `npx wrangler dev` or `wrangler deploy` |
 | `src/worker.js` | Stateless quest/blueprint API with strict `'self'` CSP headers | `< 10 ms` edge handler |
 | `public/quests.js` | Shared quest definitions, Q/S/C trident scoring, and setup blueprints | Imported by Worker, browser UI, and `tests/game.test.mjs` |
-| `public/index.html` + `app.js` | Interactive 3D Trident stage, `Pause motion` toggle, and local `.glb` inspector | `< 15 KB` client JS, zero external origins |
+| `public/index.html` + `app.js` + `glb-viewer.js` | Lazy WebGL glTF 3D stage (`/assets/webseidon.glb`), `Pause motion` toggle, and local `.glb` inspector | `< 15 KB` start-up JS, zero external origins |
 
 ## Local Preview and Cloudflare Deploy
 
 | Step | Command | Purpose |
 |---|---|---|
-| 1 Verify | `node --test tests/game.test.mjs` | Verifies quest math, Worker routes, CSP headers, and offline HTML gates |
+| 1 Verify | `node --test tests/game.test.mjs` | Verifies quest math, Worker routes, CSP headers, `webseidon.glb` budget, and offline HTML gates |
 | 2 Preview | `npx wrangler dev --config game/wrangler.jsonc` | Runs the Worker and static assets on a local preview port |
-| 3 3D asset | Drop `webseidon.glb` in the UI inspector or bind an R2 bucket in Cloudflare | Keeps optional 11 MB binary meshes out of starter templates |
+| 3 3D asset | Serves optimized `game/public/assets/webseidon.glb` (`~1.05 MB`, `15,918` tris) or inspects any dropped `.glb` locally | Stays under the `25,000`-triangle WebGL budget cleanly without bloating starters |
 | 4 Deploy | `npx wrangler deploy --config game/wrangler.jsonc` | Ships the live Worker after picking the target Cloudflare account |
 
 `plugin/` and `templates/` stay generic and brand-neutral ([NOTICE](../NOTICE)).

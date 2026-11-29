@@ -90,7 +90,13 @@ canvas {
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--bg);
+  touch-action: none;
+  cursor: grab;
 }
+
+canvas:active { cursor: grabbing; }
+.stage-wrap { display: flex; flex-direction: column; gap: 6px; }
+.stage-hint { font-size: 0.78rem; margin: 0; }
 
 .mode-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .client-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.9rem; }

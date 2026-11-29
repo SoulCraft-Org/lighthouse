@@ -88,7 +88,8 @@ function readInitialMotion() {
     const stored = localStorage.getItem('motion');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     return stored === 'paused' || (stored === null && reduce);
-  } catch {
+  } catch (err) {
+    console.warn('Could not read motion preference from localStorage:', err);
     return false;
   }
 }
@@ -159,26 +160,51 @@ function populateClients(state, syncUi) {
   sel.onchange = () => { state.client = sel.value; syncUi(); };
 }
 
-function wireGlbInput() {
+function wireGlbInput(state, loadBuffer) {
   const input = document.getElementById('glbInput');
   const out = document.getElementById('glbStatus');
   input.onchange = async () => {
     const file = input.files?.[0];
     if (!file) return;
     try {
-      const info = parseGlbHeader(await file.arrayBuffer());
-      out.textContent = `Loaded glTF v${info.version}: ${info.tris} tris, ${info.meshes} mesh, ${info.bytes} bytes.`;
+      const buf = await file.arrayBuffer();
+      const info = parseGlbHeader(buf);
+      await loadBuffer(buf, file.name, info);
     } catch (err) {
+      console.error('Failed to inspect dropped GLB file:', err);
       out.textContent = err.message;
     }
   };
+}
+
+function wirePointerOrbit(canvas, state, drawOnce) {
+  let dragging = false;
+  let lastX = 0;
+  let lastY = 0;
+  canvas.onpointerdown = (ev) => {
+    dragging = true;
+    lastX = ev.clientX;
+    lastY = ev.clientY;
+    canvas.setPointerCapture?.(ev.pointerId);
+  };
+  canvas.onpointermove = (ev) => {
+    if (!dragging) return;
+    state.angle += (ev.clientX - lastX) * 0.012;
+    state.pitch = Math.max(-0.85, Math.min(0.85, state.pitch + (ev.clientY - lastY) * 0.01));
+    lastX = ev.clientX;
+    lastY = ev.clientY;
+    drawOnce();
+  };
+  const stopDrag = () => { dragging = false; };
+  canvas.onpointerup = stopDrag;
+  canvas.onpointercancel = stopDrag;
 }
 
 function makeMotionController(state, drawOnce) {
   let rafId = 0;
   const tick = () => {
     if (state.paused) { rafId = 0; return; }
-    state.angle += 0.018;
+    state.angle += 0.014;
     drawOnce();
     rafId = requestAnimationFrame(tick);
   };
@@ -196,27 +222,62 @@ function wireMotionToggle(state, motion, drawOnce) {
   };
   btn.onclick = () => {
     state.paused = !state.paused;
-    try { localStorage.setItem('motion', state.paused ? 'paused' : 'live'); } catch {}
+    try {
+      localStorage.setItem('motion', state.paused ? 'paused' : 'live');
+    } catch (err) {
+      console.warn('Could not persist motion preference to localStorage:', err);
+    }
     sync();
   };
   sync();
 }
 
-/** Boot Webseidon quest UI, motion toggle, theme toggle, GLB inspector, and 3D Trident stage. */
+/** Boot Webseidon quest UI, motion toggle, theme toggle, lazy WebGL GLB stage, and inspector. */
 export function startGame() {
   const state = {
-    theme: 'light', paused: readInitialMotion(), angle: 0,
+    theme: 'light', paused: readInitialMotion(), angle: 0.35, pitch: -0.14,
     mode: MODES[0].id, client: INITIAL_STATE.client, activeQuests: [...INITIAL_STATE.activeQuests],
   };
-  const ctx = document.getElementById('stageCanvas').getContext('2d');
-  const drawOnce = () => renderStageFrame(ctx, state.angle, state.theme);
+  const glCanvas = document.getElementById('stageCanvas');
+  const fallbackCanvas = document.getElementById('stage2dCanvas');
+  const glbOut = document.getElementById('glbStatus');
+  let renderer = null;
+  let fallback2d = null;
+  let failed = false;
+
+  const drawOnce = () => {
+    if (renderer) {
+      renderer.render(state.angle, state.pitch);
+      return;
+    }
+    if (!failed) return;
+    glCanvas.hidden = true;
+    fallbackCanvas.hidden = false;
+    fallback2d ??= fallbackCanvas.getContext('2d');
+    if (fallback2d) renderStageFrame(fallback2d, state.angle, state.theme);
+  };
+
+  async function loadGlbBuffer(buffer, label, headerInfo) {
+    const { createGlbRenderer } = await import('./glb-viewer.js');
+    const next = await createGlbRenderer(glCanvas, buffer);
+    renderer?.dispose();
+    renderer = next;
+    failed = false;
+    glCanvas.hidden = false;
+    fallbackCanvas.hidden = true;
+    const info = headerInfo ?? { version: next.scene.version, tris: next.scene.tris, meshes: next.scene.meshes, bytes: next.scene.bytes };
+    glbOut.textContent = `Loaded ${label} (glTF v${info.version}): ${info.tris} tris, ${info.meshes} mesh, ${info.bytes} bytes.`;
+    drawOnce();
+  }
+
   const syncUi = () => syncUiState(state);
   const motion = makeMotionController(state, drawOnce);
 
   createModeButtons(state, () => { syncUi(); drawOnce(); });
   createQuestButtons(state, syncUi);
   populateClients(state, syncUi);
-  wireGlbInput();
+  wirePointerOrbit(glCanvas, state, drawOnce);
+  wireGlbInput(state, loadGlbBuffer);
   document.getElementById('copyBtn').onclick = () => navigator.clipboard?.writeText(document.getElementById('blueprintOut').textContent);
   document.getElementById('themeToggle').onclick = () => {
     state.theme = state.theme === 'light' ? 'vespers' : 'light';
@@ -225,6 +286,19 @@ export function startGame() {
   };
   syncUi();
   wireMotionToggle(state, motion, drawOnce);
+
+  fetch('/assets/webseidon.glb')
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status} loading /assets/webseidon.glb`);
+      return res.arrayBuffer();
+    })
+    .then((buf) => loadGlbBuffer(buf, 'webseidon.glb'))
+    .catch((err) => {
+      failed = true;
+      console.error('3D stage initialization failed:', err);
+      glbOut.textContent = `2D fallback active (${err.message}). Drop a .glb file to inspect.`;
+      drawOnce();
+    });
 }
 
 if (typeof document !== 'undefined') startGame();

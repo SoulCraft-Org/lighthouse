@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 
 import { parseGlbHeader } from '../game/public/app.js';
+import { parseGlbScene } from '../game/public/glb-viewer.js';
 import { INITIAL_STATE, QUESTS, buildBlueprint, computeScore, toggleQuest } from '../game/public/quests.js';
 import worker from '../game/src/worker.js';
 import { ROOT } from './lib.mjs';
@@ -74,4 +75,19 @@ test('parseGlbHeader inspects valid glTF binaries and rejects corrupt headers', 
   view.setUint32(16, 0x4e4f534a, true);
   view.setUint32(12, 99999, true);
   assert.throws(() => parseGlbHeader(buf), /Corrupt glTF JSON chunk length/);
+});
+
+test('bundled webseidon.glb stays under budget and parses full 3D scene and baseColor texture', () => {
+  const raw = readFileSync(join(ROOT, 'game/public/assets/webseidon.glb'));
+  assert.ok(raw.byteLength < 1_500_000, `webseidon.glb too large: ${raw.byteLength} bytes`);
+  const buf = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength);
+  const scene = parseGlbScene(buf);
+  assert.equal(scene.version, 2);
+  assert.equal(scene.meshes, 1);
+  assert.equal(scene.tris, 15918);
+  assert.ok(scene.tris <= 25000);
+  assert.equal(scene.positions.length, 12424 * 3);
+  assert.equal(scene.indices.length, 47754);
+  assert.equal(scene.baseColorMime, 'image/jpeg');
+  assert.ok(scene.baseColorBytes && scene.baseColorBytes.byteLength > 10_000);
 });
