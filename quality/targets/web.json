@@ -15,7 +15,7 @@
   {
     "id": "usability.reading_grade",
     "params": {
-      "comment": "Usability checks read the live GitHub Pages site for Website Crafter.",
+      "comment": "Usability checks read the live GitHub Pages site for Webseidon.",
       "origin": "https://soulcraft-org.github.io/website-crafter/",
       "site_dir": "",
       "key_pages": ["./", "process.html"],

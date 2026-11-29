@@ -1,4 +1,4 @@
-# Website Crafter Plugin
+# Webseidon Plugin
 
 Seven focused skills for planning, styling, testing, previewing, and staging static and Cloudflare-ready websites across desktop AI clients.
 

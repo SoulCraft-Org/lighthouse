@@ -1,6 +1,6 @@
 {
-  "comment": "Website Crafter's own Quality, Speed and Consumption config: all 13 Git Crafter tabs, Compute Crafter's Credits tab, and Codysseus's 9 core consumer tabs. Packs are pinned by 40-hex commit SHA. Local-only metrics automatically stay not measured in CI and are verified absent by tests/privacy.mjs. Keys: Git Crafter quality/CONFIG.md.",
-  "name": "Website Crafter",
+  "comment": "Webseidon's own Quality, Speed and Consumption config: all 13 Git Crafter tabs, Compute Crafter's Credits tab, and Codysseus's 9 core consumer tabs. Packs are pinned by 40-hex commit SHA. Local-only metrics automatically stay not measured in CI and are verified absent by tests/privacy.mjs. Keys: Git Crafter quality/CONFIG.md.",
+  "name": "Webseidon",
   "tabs": [
     "code",
     "documentation",

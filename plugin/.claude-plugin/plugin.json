@@ -1,8 +1,8 @@
 {
   "name": "website-crafter",
-  "displayName": "Website Crafter",
-  "version": "0.2.0",
-  "description": "Craft your own website with Claude: page roles, a start-up budget, same-origin pages, pausable motion, a words lint and staging before ship.",
+  "displayName": "Webseidon",
+  "version": "0.2.1",
+  "description": "Webseidon: craft fast, accessible websites across desktop AI clients with page roles, start-up budgets, same-origin checks, pausable motion, and staged shipping.",
   "author": {
     "name": "SoulCraft-Org",
     "url": "https://github.com/SoulCraft-Org"

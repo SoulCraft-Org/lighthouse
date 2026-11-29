@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Cross-platform Website Crafter setup for desktop AI coding clients and site repositories.
+// Cross-platform Webseidon setup for desktop AI coding clients and site repositories.
 // Installs skills into ~/.agents/skills/website-crafter and optionally copies templates/ starters safely.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import os from 'node:os';
@@ -116,7 +116,7 @@ function resolveStarters(raw) {
   return list;
 }
 
-/** Run the full Website Crafter skills + optional starter install and return structured state. */
+/** Run the full Webseidon skills + optional starter install and return structured state. */
 export function runInstall(options = {}) {
   const home = path.resolve(options.home ?? os.homedir());
   const platform = options.platform ?? process.platform;
@@ -163,7 +163,7 @@ function parseArgs(argv) {
 
 function printSummary(summary) {
   const mode = summary.dryRun ? 'dry-run' : 'applied';
-  console.log(`Website Crafter install (${mode}): ${summary.skills.skillsCount} skills -> ${summary.skills.destSkills}`);
+  console.log(`Webseidon install (${mode}): ${summary.skills.skillsCount} skills -> ${summary.skills.destSkills}`);
   for (const client of summary.clients) {
     console.log(`  - ${client.name} (${client.id}): ${client.detected ? 'detected' : 'not detected'}`);
   }

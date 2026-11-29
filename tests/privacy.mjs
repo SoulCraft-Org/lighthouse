@@ -1,4 +1,4 @@
-// The privacy gate: Website Crafter's public pages hold no reading from a
+// The privacy gate: Webseidon's public pages hold no reading from a
 // maintainer's machine, no home path, no email, and no private term.
 //
 //   node tests/privacy.mjs <run.json> [targets folder ...] [--dist <folder> ...]

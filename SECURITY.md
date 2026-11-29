@@ -1,6 +1,6 @@
 # Security
 
-Website Crafter is licensed under [Apache-2.0](LICENSE) and published by SoulCraft-Org. Report a security problem privately, never in a public issue.
+Webseidon is licensed under [Apache-2.0](LICENSE) and published by SoulCraft-Org. Report a security problem privately, never in a public issue.
 
 ```mermaid
 flowchart LR

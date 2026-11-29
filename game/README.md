@@ -1,4 +1,4 @@
-# Website Crafter Game (`game/`)
+# Webseidon Game (`game/`)
 
 Playable 3D site-crafting interface powered by **Webseidon** (`web-SY-dun`), turning website creation into interactive quests across desktop apps, GitHub, and Cloudflare ([Issue #35](https://github.com/SoulCraft-Org/website-crafter/issues/35)). Sibling tools **Git Crafter**, **Compute Crafter**, and **Cloudflare Crafter** remain separate dedicated setup games in their own repos.
 

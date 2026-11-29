@@ -1,6 +1,6 @@
 # Maintainers
 
-Website Crafter is maintained by the `@SoulCraft-Org` engineering team.
+Webseidon is maintained by the `@SoulCraft-Org` engineering team.
 
 | Scope | Path | Code owners |
 |---|---|---|

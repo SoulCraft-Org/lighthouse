@@ -3,7 +3,7 @@
     "id": "issues.open_bugs",
     "params": {
       "repo": "SoulCraft-Org/website-crafter",
-      "project_title": "Website Crafter",
+      "project_title": "Webseidon",
       "review_paths": [
         "**/*.mjs",
         "**/*.js",
