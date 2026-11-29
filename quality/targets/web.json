@@ -1,0 +1,32 @@
+[
+  {
+    "id": "design.raw_hex",
+    "params": {
+      "comment": "The Pages tab reads this repo's published Quality, Speed and Consumption and Process pages at their GitHub Pages URL. site_dir stays empty because the build writes quality/dist after the readings.",
+      "origin": "https://soulcraft-org.github.io/website-crafter/",
+      "site_dir": "",
+      "key_pages": ["./", "process.html"],
+      "src_dirs": ["tests/fixture/good"],
+      "tokens": null
+    },
+    "drop": true,
+    "goal_source": "Off: website-crafter publishes starter templates rather than its own hand-authored static site src folder, and its generated Quality/Process pages are rendered by Git Crafter. Reversal: delete drop if a src site or design tokens file is added."
+  },
+  {
+    "id": "usability.reading_grade",
+    "params": {
+      "comment": "Usability checks read the live GitHub Pages site for Website Crafter.",
+      "origin": "https://soulcraft-org.github.io/website-crafter/",
+      "site_dir": "",
+      "key_pages": ["./", "process.html"],
+      "crawl_skip": ["/api/", "/cdn-cgi/"]
+    }
+  },
+  {
+    "id": "deploy.waiting_merges",
+    "params": {
+      "comment": "platform pages reads GitHub Pages deployments through the GitHub API.",
+      "platform": "pages"
+    }
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "id": "visibility.personal_author_emails",
+    "params": {
+      "org_domains": ["anthropic.com"]
+    }
+  }
+]

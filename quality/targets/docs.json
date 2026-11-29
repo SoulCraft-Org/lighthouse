@@ -1,0 +1,45 @@
+[
+  {
+    "id": "docs.dead_paths",
+    "params": {
+      "skip_dirs": [
+        "node_modules",
+        "worktrees",
+        "vendor",
+        "dist",
+        "build",
+        "coverage",
+        ".venv",
+        ".astro",
+        ".wrangler",
+        ".code-os-packs",
+        ".claude/worktrees",
+        "quality/dist",
+        "quality/data",
+        "quality/process/data"
+      ],
+      "areas": [
+        { "doc": "handoff/**", "area": [] },
+        { "doc": ".claude/skills/**", "area": [] },
+        { "doc": "CLAUDE.md", "area": [] },
+        { "doc": "AGENTS.md", "area": [] },
+        { "doc": "CODE_OF_CONDUCT.md", "area": [] },
+        { "doc": "CONTRIBUTING.md", "area": [] },
+        { "doc": "GOVERNANCE.md", "area": [] },
+        { "doc": "MAINTAINERS.md", "area": [] },
+        { "doc": "SECURITY.md", "area": [] },
+        { "doc": "SUPPORT.md", "area": [] },
+        { "doc": "THREAT-MODEL.md", "area": [] },
+        { "doc": "README.md", "area": ["plugin/", "templates/", "maps/", "tools/"] },
+        { "doc": "docs/SPEC.md", "area": ["plugin/", "templates/", "maps/", "tools/"] },
+        { "doc": "plugin/skills/**", "area": ["plugin/.claude-plugin/plugin.json", "tools/check_plugin.py", "tests/skills.test.mjs"] },
+        { "doc": "maps/README.md", "area": ["maps/"] },
+        { "doc": "templates/page-roles.md", "area": ["tests/starters.test.mjs"] },
+        { "doc": "templates/art-record.md", "area": ["tests/starters.test.mjs"] },
+        { "doc": "templates/pull-request.md", "area": ["tests/starters.test.mjs"] },
+        { "doc": "templates/**", "area": ["{dir}/"] },
+        { "doc": "**", "area": ["{dir}/"] }
+      ]
+    }
+  }
+]
