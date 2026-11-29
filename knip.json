@@ -7,6 +7,7 @@
     "tests/fixture/playwright.config.ts",
     "templates/tests/*.spec.ts",
     "quality/score-log.mjs",
+    "tools/install.mjs",
     "game/src/worker.js",
     "game/public/app.js"
   ],

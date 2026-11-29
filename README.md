@@ -18,9 +18,9 @@ flowchart LR
 
 | Step | Do |
 | --- | --- |
-| 1 Install | Add the marketplace (`claude plugin marketplace add SoulCraft-Org/website-crafter`) and install `website-crafter@website-crafter` |
-| 2 Copy | Into your site repo: [templates/design](templates/design/README.md) to `<site>/DESIGN.md`, [templates/tests](templates/tests/README.md) to `<site>/tests/e2e/`, [templates/hooks](templates/hooks/README.md) to `<site>/.claude/hooks/`, [templates/csp](templates/csp/README.md) to `<site>/tools/`, [templates/quality](templates/quality/README.md) to `<site>/quality/`, and [templates/process](templates/process/README.md) to `<site>/quality/process/` |
-| 3 Craft | Plan each page role and signature move with `craft-site`, then say "stage this" before shipping |
+| 1 Install | Run `node tools/install.mjs` (or add the marketplace with `claude plugin marketplace add SoulCraft-Org/website-crafter` and install `website-crafter@website-crafter`) |
+| 2 Copy | Run `node tools/install.mjs --scaffold <site>` or copy manually: [templates/design](templates/design/README.md) to `<site>/DESIGN.md`, [templates/tests](templates/tests/README.md) to `<site>/tests/e2e/`, [templates/hooks](templates/hooks/README.md) to `<site>/.claude/hooks/`, [templates/csp](templates/csp/README.md) to `<site>/tools/`, [templates/quality](templates/quality/README.md) to `<site>/quality/`, and [templates/process](templates/process/README.md) to `<site>/quality/process/` |
+| 3 Craft | Plan each page role and signature move with `craft-site`, deploy the Webseidon preview Worker via [Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/SoulCraft-Org/website-crafter/tree/main/game), and say "stage this" before shipping |
 
 ## Folder map
 
@@ -31,7 +31,7 @@ flowchart LR
 | `game/` | Playable in-repo Webseidon 3D site-crafting game and Cloudflare Workers config ([game/README.md](game/README.md)) |
 | `maps/` | Four Process maps (`media`, `stage`, `reveal`, `open`) pinned by [pack.json](pack.json) ([maps/README.md](maps/README.md)) |
 | `quality/` | This repository's live Quality, Speed, Consumption, and Process configuration |
-| `tools/` | Plugin validator, voice lint wrapper, and allow-listed public exporter ([tools/export_public.py](tools/export_public.py)) |
+| `tools/` | Cross-platform setup installer ([tools/install.mjs](tools/install.mjs)), plugin validator, voice lint wrapper, and public exporter ([tools/export_public.py](tools/export_public.py)) |
 | `tests/` | Starters, skills, pack, and privacy test suites plus good/bad fixture sites |
 | `docs/` | Repository specification ([docs/SPEC.md](docs/SPEC.md)) |
 | `handoff/` | Session handoff logs (`handoff/2026-11-24-session-closeout.md`) |
