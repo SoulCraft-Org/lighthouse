@@ -28,7 +28,7 @@
   ],
   "packs": [
     "SoulCraft-Org/compute-crafter@d6b01c2b8e9163ab4720e8ef20b2984bcafda85c",
-    "SoulCraft-Org/codysseus@73e6fcfbfc1278026b53448b58dd5556b2dcc8f2"
+    "SoulCraft-Org/codysseus@69a6bd598b206e2697e3dadc7db46204378eb775"
   ],
   "targets": "quality/targets"
 }
