@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "enabledPlugins": {
-    "website-crafter@website-crafter": true
+    "webseidon@webseidon": true
   },
   "extraKnownMarketplaces": {
-    "website-crafter": {
+    "webseidon": {
       "source": {
         "source": "github",
-        "repo": "SoulCraft-Org/website-crafter"
+        "repo": "SoulCraft-Org/webseidon"
       },
       "autoUpdate": true
     }

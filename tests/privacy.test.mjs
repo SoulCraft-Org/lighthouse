@@ -1,7 +1,14 @@
 // Unit tests for tests/privacy.mjs: validates redaction, local-only metric filtering, and private-term paths.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { privacyProblems, termPaths, termWhere, termsPattern, textProblems } from './privacy.mjs';
+import { isTextAsset, privacyProblems, termPaths, termWhere, termsPattern, textProblems } from './privacy.mjs';
+
+test('isTextAsset skips binary media while scanning HTML, JS, CSS, and SVG', () => {
+  assert.equal(isTextAsset('dist/index.html'), true);
+  assert.equal(isTextAsset('dist/webseidon-fx.js'), true);
+  assert.equal(isTextAsset('dist/webseidon-hero.png'), false);
+  assert.equal(isTextAsset('dist/webseidon-hero-loop.mp4'), false);
+});
 
 test('textProblems flags categories without echoing matched values', () => {
   const terms = termsPattern('(?i)secretcodename');

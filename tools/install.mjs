@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Cross-platform Webseidon setup for desktop AI coding clients and site repositories.
-// Installs skills into ~/.agents/skills/website-crafter and optionally copies templates/ starters safely.
+// Installs skills into ~/.agents/skills/webseidon and optionally copies templates/ starters safely.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -76,11 +76,11 @@ function copyTreeSafe(srcDir, destDir, dryRun, stats = { copied: 0, backedUp: 0,
   return stats;
 }
 
-/** Copy portable website-crafter skills into <home>/.agents/skills/website-crafter. */
+/** Copy portable webseidon skills into <home>/.agents/skills/webseidon. */
 export function installSkills({ home = os.homedir(), dryRun = false, sourceDir = REPO_ROOT } = {}) {
   const srcSkills = path.join(path.resolve(sourceDir), 'plugin', 'skills');
   if (!existsSync(srcSkills)) throw new Error(`Missing plugin/skills directory: ${srcSkills}`);
-  const destSkills = path.join(path.resolve(home), '.agents', 'skills', 'website-crafter');
+  const destSkills = path.join(path.resolve(home), '.agents', 'skills', 'webseidon');
   const stats = copyTreeSafe(srcSkills, destSkills, dryRun);
   const count = readdirSync(srcSkills, { withFileTypes: true }).filter((e) => e.isDirectory()).length;
   return { destSkills, skillsCount: count, dryRun, ...stats };

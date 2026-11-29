@@ -1,11 +1,11 @@
 {
-  "name": "website-crafter",
+  "name": "webseidon",
   "private": true,
   "type": "module",
   "description": "The page tests in templates/tests, run against the fixture sites in tests/fixture. CI runs them; see .github/workflows/ci.yml.",
   "license": "Apache-2.0",
   "bin": {
-    "website-crafter-install": "tools/install.mjs"
+    "webseidon-install": "tools/install.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1"

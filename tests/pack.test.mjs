@@ -30,7 +30,7 @@ test("maps: each passes Git Crafter's library checks and loads beside its librar
 });
 
 test('the starters pin this pack at a full SHA and draw its four maps, every step on their Quality page', () => siteRepo((dir) => {
-  assert.deepEqual(json('templates/quality/config.json').packs.map((p) => p.replace(/@[0-9a-f]{40}$/, '@<sha>')), ['SoulCraft-Org/website-crafter@<sha>']);
+  assert.deepEqual(json('templates/quality/config.json').packs.map((p) => p.replace(/@[0-9a-f]{40}$/, '@<sha>')), ['SoulCraft-Org/webseidon@<sha>']);
   const uses = json('templates/process/config.json').maps.map((m) => m.use);
   assert.deepEqual(uses.filter((u) => MAPS.includes(u)), MAPS, 'the process starter uses every map of the pack');
   const { maps } = readDocs(dir, configScope(json('templates/process/config.json')).docs, 'quality/config.json');

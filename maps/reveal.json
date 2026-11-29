@@ -36,7 +36,7 @@
     "Its signature move"
    ],
    "rule": "Say what the page is for first; few words come before its first action.",
-   "rule_ref": "https://github.com/SoulCraft-Org/website-crafter/blob/main/plugin/skills/craft-site/SKILL.md#1-one-role-one-signature-move",
+   "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/plugin/skills/craft-site/SKILL.md#1-one-role-one-signature-move",
    "metric": "usability.words_before_action",
    "icon": "plan"
   },
@@ -62,7 +62,7 @@
     "import() for each demo"
    ],
    "rule": "Start-up JavaScript stays under the budget; each demo loads by import() near the screen.",
-   "rule_ref": "https://github.com/SoulCraft-Org/website-crafter/blob/main/plugin/skills/craft-site/SKILL.md#2-a-start-up-budget",
+   "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/plugin/skills/craft-site/SKILL.md#2-a-start-up-budget",
    "metric": "code.client_js_kb",
    "icon": "tokens"
   },

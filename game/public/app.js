@@ -133,6 +133,33 @@ function createQuestButtons(state, syncUi) {
   }
 }
 
+function syncProngMeters(active) {
+  const box = document.getElementById('prongMeters');
+  if (!box) return;
+  box.replaceChildren();
+  for (const q of QUESTS) {
+    const on = active.has(q.id);
+    const card = document.createElement('div');
+    card.className = 'prong-meter';
+    const head = document.createElement('div');
+    head.className = 'prong-head';
+    const name = document.createElement('span');
+    name.textContent = q.prong;
+    const val = document.createElement('span');
+    val.className = 'mono';
+    val.textContent = on ? `${q.pts}/${q.pts}` : `0/${q.pts}`;
+    head.append(name, val);
+    const track = document.createElement('div');
+    track.className = 'prong-track';
+    const fill = document.createElement('div');
+    fill.className = 'prong-fill';
+    fill.style.width = on ? '100%' : '8%';
+    track.appendChild(fill);
+    card.append(head, track);
+    box.appendChild(card);
+  }
+}
+
 function syncUiState(state) {
   const score = computeScore(state.activeQuests);
   const active = new Set(state.activeQuests);
@@ -146,6 +173,7 @@ function syncUiState(state) {
     b.classList.toggle('active', on);
     b.querySelector('[data-role="title"]').textContent = `${on ? '[Ready]' : '[Pending]'} ${q.title}`;
   });
+  syncProngMeters(active);
   document.getElementById('blueprintOut').textContent = JSON.stringify(buildBlueprint(state), null, 2);
 }
 

@@ -1,6 +1,6 @@
 # Process maps
 
-Four Process maps matching [Git Crafter](https://github.com/SoulCraft-Org/git-crafter/blob/main/pages/maps/README.md). Pin `SoulCraft-Org/website-crafter@<sha>` in `quality/config.json`, then add `use:` entries in `quality/process/config.json`.
+Four Process maps matching [Git Crafter](https://github.com/SoulCraft-Org/git-crafter/blob/main/pages/maps/README.md). Pin `SoulCraft-Org/webseidon@<sha>` in `quality/config.json`, then add `use:` entries in `quality/process/config.json`.
 
 ```mermaid
 flowchart LR

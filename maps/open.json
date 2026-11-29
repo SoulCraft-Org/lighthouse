@@ -35,7 +35,7 @@
     "The words lint"
    ],
    "rule": "Every change reaches the public repo by pull request, after the pre-publish check.",
-   "rule_ref": "https://github.com/SoulCraft-Org/website-crafter/blob/main/maps/README.md#open",
+   "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/maps/README.md#open",
    "metric": "pull_requests.commits_via_pr",
    "icon": "repo"
   },

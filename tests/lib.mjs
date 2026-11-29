@@ -26,7 +26,7 @@ export function siteRepo(fn, edit = () => {}) {
   try {
     mkdirSync(join(dir, 'quality', 'process'), { recursive: true });
     mkdirSync(join(dir, 'quality', 'data'));
-    const pack = join(dir, '.code-os-packs', 'SoulCraft-Org', 'website-crafter');
+    const pack = join(dir, '.code-os-packs', 'SoulCraft-Org', 'webseidon');
     mkdirSync(pack, { recursive: true });
     cpSync(join(ROOT, 'pack.json'), join(pack, 'pack.json'));
     cpSync(join(ROOT, 'maps'), join(pack, 'maps'), { recursive: true });

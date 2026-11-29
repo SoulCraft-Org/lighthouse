@@ -6,6 +6,7 @@
     "tests/fixture/check-bad.mjs",
     "tests/fixture/playwright.config.ts",
     "templates/tests/*.spec.ts",
+    "quality/enhance-pages.mjs",
     "quality/score-log.mjs",
     "tools/install.mjs",
     "game/src/worker.js",
