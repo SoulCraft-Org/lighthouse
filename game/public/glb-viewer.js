@@ -12,6 +12,11 @@ const COMPONENT_ARRAY = {
   5126: Float32Array,
 };
 
+function requireNonNegInt(value, label) {
+  if (!Number.isSafeInteger(value) || value < 0) throw new Error(`Invalid ${label}`);
+  return value;
+}
+
 function readAccessorArray(gltf, binBytes, accessorIndex) {
   const acc = gltf.accessors?.[accessorIndex];
   if (!acc) throw new Error(`Missing accessor ${accessorIndex}`);
@@ -21,10 +26,17 @@ function readAccessorArray(gltf, binBytes, accessorIndex) {
   if (!Typed) throw new Error(`Unsupported componentType ${acc.componentType}`);
   const comps = TYPE_COMPONENTS[acc.type];
   if (!comps) throw new Error(`Unsupported accessor type ${acc.type}`);
-  const offset = (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0);
-  const count = acc.count * comps;
-  const end = offset + count * Typed.BYTES_PER_ELEMENT;
-  if (end > binBytes.byteLength) throw new Error(`Accessor ${accessorIndex} exceeds BIN chunk bounds`);
+  const bvOffset = requireNonNegInt(bv.byteOffset ?? 0, 'bufferView byteOffset');
+  const accOffset = requireNonNegInt(acc.byteOffset ?? 0, 'accessor byteOffset');
+  const bvLen = requireNonNegInt(bv.byteLength, 'bufferView byteLength');
+  const accCount = requireNonNegInt(acc.count, 'accessor count');
+  const offset = bvOffset + accOffset;
+  const count = accCount * comps;
+  const byteLen = count * Typed.BYTES_PER_ELEMENT;
+  const end = offset + byteLen;
+  if (!Number.isSafeInteger(end) || end < offset || accOffset + byteLen > bvLen || end > binBytes.byteLength) {
+    throw new Error(`Accessor ${accessorIndex} exceeds BIN chunk bounds`);
+  }
   const slice = binBytes.slice(offset, end);
   return new Typed(slice.buffer);
 }
@@ -36,9 +48,12 @@ function readImageSlice(gltf, binBytes, material) {
   if (!img || img.bufferView === undefined) return { bytes: null, mime: null };
   const bv = gltf.bufferViews?.[img.bufferView];
   if (!bv) throw new Error(`Missing image bufferView ${img.bufferView}`);
-  const start = bv.byteOffset ?? 0;
-  const end = start + bv.byteLength;
-  if (end > binBytes.byteLength) throw new Error('Image bufferView exceeds BIN chunk bounds');
+  const start = requireNonNegInt(bv.byteOffset ?? 0, 'image byteOffset');
+  const byteLength = requireNonNegInt(bv.byteLength, 'image byteLength');
+  const end = start + byteLength;
+  if (!Number.isSafeInteger(end) || end < start || end > binBytes.byteLength) {
+    throw new Error('Image bufferView exceeds BIN chunk bounds');
+  }
   return { bytes: binBytes.slice(start, end), mime: img.mimeType ?? 'image/png' };
 }
 
@@ -131,8 +146,8 @@ void main() {
   vec3 n1 = vec3(aNorm.x * cy - aNorm.z * sy, aNorm.y, aNorm.x * sy + aNorm.z * cy);
   vNorm = normalize(vec3(n1.x, n1.y * cp - n1.z * sp, n1.y * sp + n1.z * cp));
   vUv = aUv;
-  float zCam = r2.z + 2.5;
-  gl_Position = vec4((r2.x / uAspect) * 2.1, r2.y * 2.1, r2.z * 0.35, zCam);
+  float zCam = 2.5 - r2.z;
+  gl_Position = vec4((r2.x / uAspect) * 2.1, r2.y * 2.1, -r2.z * 0.35, zCam);
 }`;
   const fs = `precision mediump float;
 uniform sampler2D uTex;
@@ -175,6 +190,12 @@ async function decodeTexture(bytes, mime) {
   return await createImageBitmap(blob, { imageOrientation: 'flipY' });
 }
 
+function defaultNormals(vertCount) {
+  const arr = new Float32Array(vertCount * 3);
+  for (let i = 2; i < arr.length; i += 3) arr[i] = 1;
+  return arr;
+}
+
 /** Create an interactive WebGL renderer for a parsed GLB scene inside an existing canvas element. */
 export async function createGlbRenderer(canvas, buffer) {
   const scene = parseGlbScene(buffer);
@@ -191,7 +212,7 @@ export async function createGlbRenderer(canvas, buffer) {
 
   const buffers = [];
   buffers.push(bindBuffer(gl, gl.getAttribLocation(prog, 'aPos'), scene.positions, 3));
-  const normData = scene.normals ?? new Float32Array(scene.positions.length).fill(0);
+  const normData = scene.normals ?? defaultNormals(scene.positions.length / 3);
   buffers.push(bindBuffer(gl, gl.getAttribLocation(prog, 'aNorm'), normData, 3));
   const uvData = scene.uvs ?? new Float32Array((scene.positions.length / 3) * 2);
   buffers.push(bindBuffer(gl, gl.getAttribLocation(prog, 'aUv'), uvData, 2));
@@ -218,6 +239,8 @@ export async function createGlbRenderer(canvas, buffer) {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bmp);
       bmp.close?.();
       hasTex = 1;
+    } else {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
     }
   } catch (err) {
     console.warn('Webseidon GLB texture decode failed; using material base factor:', err);

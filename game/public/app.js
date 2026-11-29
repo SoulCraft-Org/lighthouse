@@ -277,6 +277,7 @@ export function startGame() {
   createQuestButtons(state, syncUi);
   populateClients(state, syncUi);
   wirePointerOrbit(glCanvas, state, drawOnce);
+  wirePointerOrbit(fallbackCanvas, state, drawOnce);
   wireGlbInput(state, loadGlbBuffer);
   document.getElementById('copyBtn').onclick = () => navigator.clipboard?.writeText(document.getElementById('blueprintOut').textContent);
   document.getElementById('themeToggle').onclick = () => {

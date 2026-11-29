@@ -91,3 +91,43 @@ test('bundled webseidon.glb stays under budget and parses full 3D scene and base
   assert.equal(scene.baseColorMime, 'image/jpeg');
   assert.ok(scene.baseColorBytes && scene.baseColorBytes.byteLength > 10_000);
 });
+
+test('parseGlbScene rejects negative offsets, NaN counts, and out-of-bounds images', () => {
+  const makeGlb = (gltfObj, binSize = 16) => {
+    const jsonRaw = Buffer.from(JSON.stringify(gltfObj));
+    const pad = (4 - (jsonRaw.length % 4)) % 4;
+    const jsonBuf = Buffer.concat([jsonRaw, Buffer.alloc(pad, 0x20)]);
+    const buf = new ArrayBuffer(28 + jsonBuf.length + binSize);
+    const v = new DataView(buf);
+    v.setUint32(0, 0x46546c67, true);
+    v.setUint32(4, 2, true);
+    v.setUint32(8, buf.byteLength, true);
+    v.setUint32(12, jsonBuf.length, true);
+    v.setUint32(16, 0x4e4f534a, true);
+    new Uint8Array(buf, 20, jsonBuf.length).set(jsonBuf);
+    v.setUint32(20 + jsonBuf.length, binSize, true);
+    v.setUint32(24 + jsonBuf.length, 0x004e4942, true);
+    return buf;
+  };
+
+  assert.throws(() => parseGlbScene(makeGlb({
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+    accessors: [{ bufferView: 0, byteOffset: -4, componentType: 5126, count: 1, type: 'VEC3' }],
+    bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 16 }],
+  })), /Invalid accessor byteOffset/);
+
+  assert.throws(() => parseGlbScene(makeGlb({
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+    accessors: [{ bufferView: 0, componentType: 5126, count: null, type: 'VEC3' }],
+    bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 16 }],
+  })), /Invalid accessor count/);
+
+  assert.throws(() => parseGlbScene(makeGlb({
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 }, material: 0 }] }],
+    accessors: [{ bufferView: 0, componentType: 5126, count: 1, type: 'VEC3' }],
+    bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 12 }, { buffer: 0, byteOffset: 12, byteLength: 99 }],
+    materials: [{ pbrMetallicRoughness: { baseColorTexture: { index: 0 } } }],
+    textures: [{ source: 0 }],
+    images: [{ bufferView: 1, mimeType: 'image/jpeg' }],
+  })), /Image bufferView exceeds BIN chunk bounds/);
+});
