@@ -15,7 +15,7 @@ Website Crafter runs locally inside your desktop coding client and publishes onl
 |---|---|
 | Local-only metrics (`local-files`) | Excluded from CI runs and verified absent by `tests/privacy.mjs` |
 | Personal home paths and emails | Fail the Pages build if matched in JSON or HTML |
-| Secret tokens and credentials | Denied via `.claude/settings.json` and GitHub push protection |
+| Secret tokens and credentials | Blocked on commit by GitHub push protection and locally via client/session guards |
 
 <details>
 <summary>How telemetry stays local</summary>
