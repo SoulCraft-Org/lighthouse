@@ -6,7 +6,9 @@
     "tests/fixture/check-bad.mjs",
     "tests/fixture/playwright.config.ts",
     "templates/tests/*.spec.ts",
-    "quality/score-log.mjs"
+    "quality/score-log.mjs",
+    "game/src/worker.js",
+    "game/public/app.js"
   ],
   "ignore": [
     ".code-os-packs/**",

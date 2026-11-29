@@ -32,6 +32,7 @@ flowchart LR
 | `templates/tests/*.spec.ts` | Start-up budget, same-origin requests, pausable motion, and word lint checks |
 | `templates/hooks/guards.py` | Hook rule evaluator and self-test harness |
 | `tools/` | Manifest/frontmatter check, voice lint wrapper, and public repo exporter |
+| `game/` | Interactive in-repo 3D site-crafting game and Cloudflare Worker (`game/README.md`) |
 | `.github/workflows/ci.yml` | Short checks, standard fixture Playwright tests, and pinned Git Crafter version |
 
 ## Out of scope

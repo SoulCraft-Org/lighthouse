@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webseidon: Website Crafter 3D Game</title>
+  <meta name="description" content="Craft your real website through Webseidon quests using your desktop app, GitHub, and Cloudflare." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>Webseidon</strong>
+      <span class="pill">web-SY-dun</span>
+      <span class="muted">In-Repo Site Builder Game</span>
+    </div>
+    <div class="controls">
+      <button type="button" id="themeToggle" class="btn">Switch theme</button>
+      <button type="button" id="motionToggle" class="btn" aria-pressed="false" data-motion-toggle>Pause motion</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel stage-panel" aria-labelledby="stageHeading">
+      <div class="panel-head">
+        <div>
+          <h1 id="stageHeading">3-Prong Q/S/C Trident Stage</h1>
+          <p class="muted">Replaces silo builders with real GitHub repos and Cloudflare edge deploys.</p>
+        </div>
+        <div class="xp-box" id="xpBadge">Site XP: 100 / 100</div>
+      </div>
+
+      <canvas id="stageCanvas" width="460" height="260" aria-label="Interactive Webseidon 3D island and trident stage"></canvas>
+
+      <div class="mode-row" id="modeButtons" role="group" aria-label="3D view modes"></div>
+
+      <div class="glb-box">
+        <label class="glb-label" for="glbInput">Inspect local <code>webseidon.glb</code> (binary parsed locally, never uploaded):</label>
+        <input id="glbInput" type="file" accept=".glb" />
+        <p class="mono muted" id="glbStatus">Target budget: under 25,000 triangles for lazy WebGL and R2 delivery.</p>
+      </div>
+    </section>
+
+    <section class="panel quest-panel" aria-labelledby="questHeading">
+      <div class="panel-head">
+        <h2 id="questHeading">Site Setup Quests</h2>
+        <span class="pill">GitHub + Cloudflare</span>
+      </div>
+
+      <label class="client-row">
+        <span>Desktop AI client</span>
+        <select id="clientSelect"></select>
+      </label>
+
+      <div class="quests" id="questList"></div>
+
+      <div class="blueprint">
+        <div class="panel-head">
+          <h3>Live Setup Blueprint</h3>
+          <button type="button" id="copyBtn" class="btn">Copy JSON</button>
+        </div>
+        <pre id="blueprintOut" class="mono"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot muted">
+    <span>Separate sibling setup games: Git Crafter (GitHub engine), Compute Crafter (open-weight &amp; free resources), Cloudflare Crafter (edge setup).</span>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
