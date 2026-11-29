@@ -23,7 +23,7 @@ Write one present-tense shot paragraph (4 to 8 sentences, under 200 words) where
 | Topic | Rule |
 | --- | --- |
 | Input crop | Match target aspect ratio before upload; Space centre-crops |
-| On-model motion | Name the subject once in the source picture's words, then write motion only (inferred) |
+| On-model motion | Name the subject once in the source picture's words, pin gaze direction, then write motion only (inferred) |
 | Loops (inferred) | Slow cyclic motion, gentle orbit, end with "returns to the starting pose", crossfade 0.5s or reverse-loop |
 
 ## Settings (`Lightricks/LTX-2.5` Space / Hugging Face ZeroGPU / ComfyUI)
@@ -31,8 +31,8 @@ Write one present-tense shot paragraph (4 to 8 sentences, under 200 words) where
 | Setting | Value |
 | --- | --- |
 | Dimensions & FPS | Width/height divisible by 32 (`short side 832` i2v); `8n+1` frames at 24 fps (`121` = 5 s) |
-| Pipeline | Distilled Space uses 8 + 3 steps, guidance 1.0; turn `enhance_prompt` off for loops |
-| Negative prompt | Space hard-codes anti-3D words; use full ComfyUI/API pipeline with custom negative below |
+| Pipeline | Distilled ZeroGPU Space uses 8 + 3 steps, guidance 1.0; turn `enhance_prompt` off for static-frame loops |
+| Negative prompt | Space hard-codes anti-3D words; use full ComfyUI/API pipeline with custom static-frame negative below |
 
 ## Your site's style block
 
