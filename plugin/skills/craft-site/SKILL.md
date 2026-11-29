@@ -36,7 +36,7 @@ flowchart LR
 | Accessible wrappers | Keep a visually hidden `<span class="sr-only">` label whenever search boxes or icon controls combine SVG and text |
 | Copy checks | Configure `WORDS` (`banned`, `block`, `warn <= 30 words`) against rendered HTML |
 | Staging & ship | Build once, share private per-page previews, stage commits by path, merge green PRs, verify live URLs |
-| CI & credit failover | Route builds and Quality pages through Git Crafter `ci-overflow.yml` and `vars.CI_FREE_POOL` under `$0` caps; switch free-to-subsidized, never pay-per-credit |
+| CI & credit failover | Wire Git Crafter `ci-overflow.yml` in `ci.yml` and `pages.yml` with `CI_OVERFLOW_RUNNER` and `vars.CI_FREE_POOL` under `$0` caps; cascade free pools and subsidized lanes, never pay-per-credit |
 
 ## Done checklist
 
