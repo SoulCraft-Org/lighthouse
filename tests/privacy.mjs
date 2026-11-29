@@ -46,14 +46,15 @@ export function noSecretsByDesign(env = process.env) {
   }
 }
 
-// Returns every home path, email, listed name, or private term finding in text.
+// Returns redacted category findings for home paths, emails, account names, or private terms.
 export function textProblems(text, names = [], terms = null) {
   const found = [];
-  for (const re of HOME_PATHS) for (const hit of new Set(text.match(re) ?? [])) found.push(`home path ${hit}`);
-  for (const hit of new Set((text.match(EMAIL) ?? []).filter((e) => !EMAIL_OK(e)))) found.push(`email ${hit}`);
-  for (const name of names.map((n) => n.trim()).filter(Boolean)) {
-    if (new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(text)) found.push(`account name ${name}`);
-  }
+  const homeCount = HOME_PATHS.reduce((n, re) => n + new Set(text.match(re) ?? []).size, 0);
+  if (homeCount) found.push(`home path (${homeCount} match)`);
+  const emailCount = new Set((text.match(EMAIL) ?? []).filter((e) => !EMAIL_OK(e))).size;
+  if (emailCount) found.push(`email (${emailCount} match)`);
+  const nameCount = names.map((n) => n.trim()).filter(Boolean).filter((name) => new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(text)).length;
+  if (nameCount) found.push(`account name (${nameCount} match)`);
   if (terms?.test(text)) found.push('private term');
   return found;
 }
