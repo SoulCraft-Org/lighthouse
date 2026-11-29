@@ -26,15 +26,17 @@ FIBO uses Bria's structured **VGL** JSON schema (`json_prompt`). Short text prom
 | Setting | Recommendation |
 | --- | --- |
 | Dimensions | Multiples of 16 near 1 MP (`832x1248` tall character, `1344x768` wide banner) |
-| Sampling | Draft at 30 steps, lock JSON + non-zero seed, final at 50 steps (`guidance 5.0`) |
-| `style` & Editing | Keep `style: None` for illustration; fix details afterwards in `briaai/Fibo-2.0-editing` |
+| Sampling | Draft at 30 steps, lock JSON + non-zero seed, final at 50 steps (`guidance 5.0`) on free ZeroGPU Gradio Spaces |
+| `style` & Editing | Keep `style: None` for illustration; generate characters solo first and compose groups in `briaai/Fibo-2.0-editing` |
 
 ## Character & error checks
 
 | Rule | Why |
 | --- | --- |
 | Full-body margin (`[0.18, 0.03, 0.64, 0.94]`), A-pose, plain light grey | Prevents cropped meshes or baked shadows during Meshy/LTX follow-up |
+| State gaze direction explicitly (`looking toward camera` or `three-quarter gaze`) | Avoids off-axis eye drift between turnaround sheets and portrait cards |
 | Spell out anatomical joins explicitly in `short_description` and `objects[]` | Named creatures ("siren") split legs unless single continuous form is specified (2026-11-24) |
+| Draw crowd roles individually before editing together | Group generation shrinks background characters unpredictably and blurs armor details |
 | Clear stale `json_prompt` and omit "masterpiece" filler | Avoids Space JSON caching and conflicting token weights |
 
 ## Your site's style block

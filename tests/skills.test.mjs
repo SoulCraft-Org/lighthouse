@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import { read, ROOT } from './lib.mjs';
 
 const SKILLS = readdirSync(join(ROOT, 'plugin/skills'));
-const PROMPTING = ['prompt-fibo', 'prompt-ltx', 'prompt-meshy'];
+const PROMPTING = ['prompt-fibo', 'prompt-ltx', 'prompt-voice', 'prompt-meshy'];
 const SITE_TERMS = /soul\s*craft|world of warcraft|blizzard|this site's|the cast guard/i;
 
 test('the three prompting skills are in the plugin', () => {

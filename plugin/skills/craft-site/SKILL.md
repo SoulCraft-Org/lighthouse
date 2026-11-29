@@ -28,9 +28,12 @@ flowchart LR
 | Area | How to implement |
 | --- | --- |
 | Roles (`Home`, `Product`, `Pricing`, `Guide`) | Assign one outcome and one signature move per URL; split competing moves |
-| Budgets & CLS | Ship static HTML/CSS; lazy-load demos via `IntersectionObserver` + `import()`; set explicit box dimensions |
+| Budgets & CLS | Ship static HTML/CSS; lazy-load demos via `IntersectionObserver` + `import()`; mount 3D `<model-viewer ar ar-scale="auto">` only on tap; set explicit box dimensions |
+| Grids & bars | Use full-row responsive column counts with zero orphans; render relative speed meters and status pills from measured baselines |
 | Same-origin assets | Self-host fonts, images, and videos; link out to payment or auth rather than embedding |
+| Strict script CSP | Hash built inline `<script>` tags cleanly at build time (`csp-hashes.mjs`) instead of `'unsafe-inline'` |
 | Motion switch | Button toggles `data-motion="paused"` on `<html>`, persists in `try { localStorage }`, respects `prefers-reduced-motion` |
+| Accessible wrappers | Keep a visually hidden `<span class="sr-only">` label whenever search boxes or icon controls combine SVG and text |
 | Copy checks | Configure `WORDS` (`banned`, `block`, `warn <= 30 words`) against rendered HTML |
 | Staging & ship | Build once, share private per-page previews, stage commits by path, merge green PRs, verify live URLs |
 

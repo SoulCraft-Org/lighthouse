@@ -19,15 +19,15 @@ flowchart LR
 | Step | Do |
 | --- | --- |
 | 1 Install | Add the marketplace (`claude plugin marketplace add SoulCraft-Org/website-crafter`) and install `website-crafter@website-crafter` |
-| 2 Copy | Into your site repo: [templates/tests](templates/tests/README.md) to `<site>/tests/e2e/`, [templates/hooks](templates/hooks/README.md) to `<site>/.claude/hooks/`, [templates/quality](templates/quality/README.md) to `<site>/quality/`, and [templates/process](templates/process/README.md) to `<site>/quality/process/` |
+| 2 Copy | Into your site repo: [templates/tests](templates/tests/README.md) to `<site>/tests/e2e/`, [templates/hooks](templates/hooks/README.md) to `<site>/.claude/hooks/`, [templates/csp](templates/csp/README.md) to `<site>/tools/`, [templates/quality](templates/quality/README.md) to `<site>/quality/`, and [templates/process](templates/process/README.md) to `<site>/quality/process/` |
 | 3 Craft | Plan each page role and signature move with `craft-site`, then say "stage this" before shipping |
 
 ## Folder map
 
 | Folder | Purpose |
 | --- | --- |
-| `plugin/` | Distributable plugin manifest and six progressive skills ([plugin/README.md](plugin/README.md)) |
-| `templates/` | Copyable site starters for page tests, hooks, Quality, Process, and docs ([page-roles](templates/page-roles.md), [art-record](templates/art-record.md), [pull-request](templates/pull-request.md)) |
+| `plugin/` | Distributable plugin manifest and seven progressive skills ([plugin/README.md](plugin/README.md)) |
+| `templates/` | Copyable site starters for page tests, hooks, CSP hashing, Quality, Process, and docs ([page-roles](templates/page-roles.md), [art-record](templates/art-record.md), [pull-request](templates/pull-request.md)) |
 | `maps/` | Four Process maps (`media`, `stage`, `reveal`, `open`) pinned by [pack.json](pack.json) ([maps/README.md](maps/README.md)) |
 | `quality/` | This repository's live Quality, Speed, Consumption, and Process configuration |
 | `tools/` | Plugin validator, voice lint wrapper, and allow-listed public exporter ([tools/export_public.py](tools/export_public.py)) |
