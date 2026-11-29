@@ -1,6 +1,8 @@
 [
   {
     "id": "tests.e2e_routes",
+    "drop": true,
+    "goal_source": "Off: templates/tests/*.spec.ts are parameterised Playwright starters fed via SITE_PAGES at test time rather than static route literals. Reversal: remove drop if website-crafter hosts its own dedicated routes under src/pages/.",
     "params": {
       "suites": [
         {
