@@ -1,17 +1,14 @@
 # Sync CSP Hasher, Voice Prompting & UI Patterns   (2026-11-29, no pod, local)
 
-**Proven.**
+```mermaid
+flowchart LR
+  CSP["csp-hashes.mjs"] --> T["tests/csp.test.mjs & starters"]
+  PV["prompt-voice (#30) + 3 evals"] --> SK["plugin/skills/"]
+  F["prompt-fibo & prompt-ltx (#29)"] --> SK
+```
 
-- `tests/pack.test.mjs`, `tests/privacy.test.mjs`, `tests/skills.test.mjs`, and `tests/starters.test.mjs` passed `17/17` against local `git-crafter`.
-- `templates/hooks/guards.py --self-test` (`41` samples), `tools/export_public.py --self-test`, and `tools/voice_lint.sh` passed cleanly with zero blocking findings.
-- `templates/csp/csp-hashes.mjs` verified SHA-256 digest extraction and `--check` parity against `tests/fixture/good`.
-
-**How.**
-
-- Added `templates/csp/csp-hashes.mjs` and `templates/csp/README.md` providing a zero-dependency quote-aware SHA-256 inline script CSP hasher without HTML regexes.
-- Added `plugin/skills/prompt-voice/SKILL.md` (`#30`) for `fishaudio/fish-speech` open-weight speech generation, loudness verification, and `48`-bin peak JSON sidecars, plus three `plugin/evals/voice-*` test cases.
-- Updated `plugin/skills/prompt-fibo/SKILL.md`, `plugin/skills/prompt-ltx/SKILL.md` (`#29`), `plugin/skills/craft-site/SKILL.md`, `plugin/README.md`, and `README.md` with ZeroGPU Space recipes, explicit gaze cues, click-to-mount AR `<model-viewer>`, and accessible wrapper rules. Kept all `<style block>` placeholders and zero SoulCraft branding per `NOTICE`.
-
-**Owed.**
-
-- Verify GitHub public CI checks (`ci / short`, `ci / ci-ok`, `pages`, `CodeQL`), merge pinned SHA, and close `#29`, `#30`, `PVTI_lADOFHZLOs4Bs9j4zhMxob4`.
+| Section | Summary | Target / Ref |
+|---|---|---|
+| **Proven** | `17/17` suite tests, `41` guard samples, `export_public.py`, `voice_lint.sh`, and `csp-hashes.mjs --check` passed | `tests/`, `templates/csp/csp-hashes.mjs` |
+| **How** | Added quote-aware CSP hasher, Fish Audio `prompt-voice` skill + 3 evals, ZeroGPU Space recipes, `<model-viewer>`, and accessible wrappers | `#29`, `#30`, `NOTICE` clean |
+| **Owed** | Verify GitHub public CI checks, merge pinned SHA, close `#29` and `#30` | Merged in `#37` (`1648d50`) |
