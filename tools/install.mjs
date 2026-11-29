@@ -86,7 +86,7 @@ export function installSkills({ home = os.homedir(), dryRun = false, sourceDir =
   return { destSkills, skillsCount: count, dryRun, ...stats };
 }
 
-/** Copy selected Website Crafter starters into a site repository without deleting user files. */
+/** Copy selected Webseidon starters into a site repository without deleting user files. */
 export function scaffoldSite({ targetDir, dryRun = false, sourceDir = REPO_ROOT, starters = Object.keys(STARTER_MAP) } = {}) {
   if (!targetDir) throw new Error('targetDir is required for scaffolding');
   const resolvedTarget = path.resolve(targetDir);

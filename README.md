@@ -2,7 +2,7 @@
 
 Build fast, quiet websites across desktop AI clients using a reusable plugin, Playwright gates, guard hooks, and Quality/Process dashboards. Published as **Webseidon** (formerly Website Crafter) by [SoulCraft-Org](https://github.com/SoulCraft-Org) under [Apache-2.0](LICENSE).
 
-Spec: [docs/SPEC.md](docs/SPEC.md). Live pages: [Quality](https://soulcraft-org.github.io/website-crafter/), [Process](https://soulcraft-org.github.io/website-crafter/process.html), [Webseidon 3D game](https://website-crafter-game.paul-foley-account.workers.dev), and [Webseidon Project #6](https://github.com/orgs/SoulCraft-Org/projects/6).
+Spec: [docs/SPEC.md](docs/SPEC.md). Live pages: [Quality](https://soulcraft-org.github.io/website-crafter/), [Process](https://soulcraft-org.github.io/website-crafter/process.html), [Webseidon 3D game](game/README.md), and [Webseidon Project #6](https://github.com/orgs/SoulCraft-Org/projects/6).
 
 ```mermaid
 flowchart LR
