@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 
 import { parseGlbHeader } from '../game/public/app.js';
+import { parseGlbScene } from '../game/public/glb-viewer.js';
 import { INITIAL_STATE, QUESTS, buildBlueprint, computeScore, toggleQuest } from '../game/public/quests.js';
 import worker from '../game/src/worker.js';
 import { ROOT } from './lib.mjs';
@@ -74,4 +75,59 @@ test('parseGlbHeader inspects valid glTF binaries and rejects corrupt headers', 
   view.setUint32(16, 0x4e4f534a, true);
   view.setUint32(12, 99999, true);
   assert.throws(() => parseGlbHeader(buf), /Corrupt glTF JSON chunk length/);
+});
+
+test('bundled webseidon.glb stays under budget and parses full 3D scene and baseColor texture', () => {
+  const raw = readFileSync(join(ROOT, 'game/public/assets/webseidon.glb'));
+  assert.ok(raw.byteLength < 1_500_000, `webseidon.glb too large: ${raw.byteLength} bytes`);
+  const buf = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength);
+  const scene = parseGlbScene(buf);
+  assert.equal(scene.version, 2);
+  assert.equal(scene.meshes, 1);
+  assert.equal(scene.tris, 15918);
+  assert.ok(scene.tris <= 25000);
+  assert.equal(scene.positions.length, 12424 * 3);
+  assert.equal(scene.indices.length, 47754);
+  assert.equal(scene.baseColorMime, 'image/jpeg');
+  assert.ok(scene.baseColorBytes && scene.baseColorBytes.byteLength > 10_000);
+});
+
+test('parseGlbScene rejects negative offsets, NaN counts, and out-of-bounds images', () => {
+  const makeGlb = (gltfObj, binSize = 16) => {
+    const jsonRaw = Buffer.from(JSON.stringify(gltfObj));
+    const pad = (4 - (jsonRaw.length % 4)) % 4;
+    const jsonBuf = Buffer.concat([jsonRaw, Buffer.alloc(pad, 0x20)]);
+    const buf = new ArrayBuffer(28 + jsonBuf.length + binSize);
+    const v = new DataView(buf);
+    v.setUint32(0, 0x46546c67, true);
+    v.setUint32(4, 2, true);
+    v.setUint32(8, buf.byteLength, true);
+    v.setUint32(12, jsonBuf.length, true);
+    v.setUint32(16, 0x4e4f534a, true);
+    new Uint8Array(buf, 20, jsonBuf.length).set(jsonBuf);
+    v.setUint32(20 + jsonBuf.length, binSize, true);
+    v.setUint32(24 + jsonBuf.length, 0x004e4942, true);
+    return buf;
+  };
+
+  assert.throws(() => parseGlbScene(makeGlb({
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+    accessors: [{ bufferView: 0, byteOffset: -4, componentType: 5126, count: 1, type: 'VEC3' }],
+    bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 16 }],
+  })), /Invalid accessor byteOffset/);
+
+  assert.throws(() => parseGlbScene(makeGlb({
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+    accessors: [{ bufferView: 0, componentType: 5126, count: null, type: 'VEC3' }],
+    bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 16 }],
+  })), /Invalid accessor count/);
+
+  assert.throws(() => parseGlbScene(makeGlb({
+    meshes: [{ primitives: [{ attributes: { POSITION: 0 }, material: 0 }] }],
+    accessors: [{ bufferView: 0, componentType: 5126, count: 1, type: 'VEC3' }],
+    bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 12 }, { buffer: 0, byteOffset: 12, byteLength: 99 }],
+    materials: [{ pbrMetallicRoughness: { baseColorTexture: { index: 0 } } }],
+    textures: [{ source: 0 }],
+    images: [{ bufferView: 1, mimeType: 'image/jpeg' }],
+  })), /Image bufferView exceeds BIN chunk bounds/);
 });
