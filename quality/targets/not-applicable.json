@@ -78,10 +78,5 @@
     "id": "tests.e2e_shard_p50",
     "drop": true,
     "goal_source": "Off: CI runs Playwright in one standard job rather than sharded jobs. Reversal: delete the entry when CI splits Playwright across shards."
-  },
-  {
-    "id": "practices.skills_without_lift",
-    "drop": true,
-    "goal_source": "Off: baseline lift awaits the owner running claude plugin eval (never fabricated). Reversal: delete the entry once quality/evals/website-crafter.{haiku,sonnet,opus}.json reports exist."
   }
 ]
