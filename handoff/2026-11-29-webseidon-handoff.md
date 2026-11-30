@@ -1,15 +1,16 @@
-# Webseidon v0.2.1 Rebrand and Continuity Handoff   (2026-11-29, local)
+# Webseidon v0.2.2 Visual Overdrive and Continuity Handoff   (2026-11-29, local)
 
 ```mermaid
 flowchart LR
-  V2["v0.2.0 + #48 + #49: 3D webseidon.glb Worker"] --> RB["v0.2.1: Webseidon Rebrand + Docs"]
-  RB --> P6["Project #6 (Webseidon Board)"]
-  RB --> NEXT["Future: Optional Slug Rename & Starters Evolution"]
+  V21["v0.2.1: Rebrand + 3D GLB"] --> V22["v0.2.2 (#52, 84e7748): Slug Rename, Visuals, 3D Pages"]
+  V22 --> SYNC["Downstream Sync: infrastructure#189, webseidon-pro#8, website#328"]
+  SYNC --> P6["Project #6: 0 Todo, 26 Done (On Hold on Legal & Billing #13)"]
 ```
 
-| Section | Summary | Reference |
+| Section | Verified State (`2026-11-29`) | Reference |
 |---|---|---|
-| **Done** | Bumped Codysseus pack pin to `v2.0.0` (`#48`) and shipped `webseidon.glb` (`15,918` tris) live (`#49`). Rebranded docs and manifests to **Webseidon** for `v0.2.1`. | [`docs/SPEC.md`](../docs/SPEC.md), [`game/README.md`](../game/README.md) |
-| **Boards & Bugs** | Project `#6` renamed to **Webseidon** (`Done` and `Todo` feature cards reconciled); resolved silent catch bug closed in `#50` (`bug`) | [Webseidon Project #6](https://github.com/orgs/SoulCraft-Org/projects/6) |
-| **Repo Slug** | Renamed GitHub repository slug and local folder to `SoulCraft-Org/webseidon` (`webseidon@webseidon` plugin ID) with downstream pins synced | [`quality/targets/github.json`](../quality/targets/github.json) |
-| **Next Session** | Run `python3 -I tools/check_plugin.py`, `bash tools/voice_lint.sh`, and `bash tests/engine.sh` locally before opening any new PR | [`AGENTS.md`](../AGENTS.md) |
+| **Release & Slug** | Renamed GitHub repo and local folder from `website-crafter` to `SoulCraft-Org/webseidon`, cut release `v0.2.2` (`84e7748`), and uploaded live Ocean-Trident Social preview. | [SPEC.md](../docs/SPEC.md) |
+| **Visual Suite & Pages** | Shipped `docs/webseidon-hero.png`, icon, banner, `social-preview.png`, `webseidon-hero-loop.mp4`, three animated SVGs, and `quality/enhance-pages.mjs` 3D telemetry rig. | [enhance-pages.mjs](../quality/enhance-pages.mjs) |
+| **Downstream Sync** | Merged `infrastructure#189` (`2bdb9cb`), `webseidon-pro#8` (`6553051`), and `website#328` (pinning `webseidon@84e7748` plus `/shop/` preview). | [README.md](../README.md) |
+| **Boards & Issues** | Observed `0` open issues; [Webseidon Project #6](https://github.com/orgs/SoulCraft-Org/projects/6) holds `26` `Done` and `0` `Todo` cards (`3` held `On Hold` on [Legal & Billing (#13)](https://github.com/orgs/SoulCraft-Org/projects/13)). | [Project #6](https://github.com/orgs/SoulCraft-Org/projects/6) |
+| **Next Session** | Run `python3 -I tools/check_plugin.py`, `bash tools/voice_lint.sh`, and `bash tests/engine.sh` locally before opening any new PR. | [AGENTS.md](../AGENTS.md) |

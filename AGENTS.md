@@ -17,5 +17,5 @@ Instructions for every coding agent across Antigravity, OpenCode, Claude Desktop
 | Secrets | Never print, copy or commit a key value, a private path or personal data |
 | Writing | One idea per sentence, no em dashes. Attribute every figure in its sentence, or label it a goal |
 | Game | `node --test tests/game.test.mjs`, `node --test tests/enhance-pages.test.mjs`, and `npx wrangler deploy --dry-run --config game/wrangler.jsonc`; keep `game/public/assets/webseidon.glb` under `25,000` tris |
-| Tracking | Features and improvements live on [Webseidon Project #6](https://github.com/orgs/SoulCraft-Org/projects/6); bugs, fixes, and errors are GitHub Issues labeled `bug` |
+| Tracking | Features live on [Webseidon Project #6](https://github.com/orgs/SoulCraft-Org/projects/6), and bugs are GitHub Issues labeled `bug`. Deferred legal and billing cards sit `On Hold` on [Legal & Billing (#13)](https://github.com/orgs/SoulCraft-Org/projects/13). |
 | Handoff | Latest session pickup notes live in [handoff/2026-11-29-webseidon-handoff.md](handoff/2026-11-29-webseidon-handoff.md) |
