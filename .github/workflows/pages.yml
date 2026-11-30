@@ -69,7 +69,7 @@ jobs:
           permission-members: read
           permission-organization-projects: read
 
-      - uses: SoulCraft-Org/git-crafter/actions/pages@6ad6259ac745e3ca4ac3be70177bc7a9a2e719ae # v7.2.0
+      - uses: SoulCraft-Org/gitgamesh/actions/pages@6ad6259ac745e3ca4ac3be70177bc7a9a2e719ae # v7.2.0
         with:
           pages: process quality
           config: quality/process/config.json
@@ -92,7 +92,7 @@ jobs:
 
       - name: Score
         run: |
-          engine=$(ls -d "$(dirname "$RUNNER_WORKSPACE")"/_actions/SoulCraft-Org/git-crafter/*/ 2>/dev/null | head -1)
+          engine=$(ls -d "$(dirname "$RUNNER_WORKSPACE")"/_actions/SoulCraft-Org/gitgamesh/*/ 2>/dev/null | head -1)
           node quality/score-log.mjs "${engine%/}" --config quality/config.json || true
 
       - name: Enhance Webseidon Pages

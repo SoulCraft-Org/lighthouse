@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const ENGINE = process.env.GIT_CRAFTER;
 const ci = readFileSync(join(ROOT, '.github/workflows/ci.yml'), 'utf8');
-const pin = /SoulCraft-Org\/git-crafter\/\.github\/workflows\/ci-standard\.yml@([0-9a-f]{40})/.exec(ci)?.[1];
+const pin = /SoulCraft-Org\/gitgamesh\/\.github\/workflows\/ci-standard\.yml@([0-9a-f]{40})/.exec(ci)?.[1];
 
 test('GIT_CRAFTER is the commit ci.yml pins', () => {
   assert.ok(ENGINE, 'GIT_CRAFTER names a Git Crafter checkout at the ci.yml pin: run bash tests/engine.sh');
