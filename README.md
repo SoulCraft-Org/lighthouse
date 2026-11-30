@@ -13,9 +13,18 @@
 
 ![Webseidon 6-Stage Autonomous Crafting Loop](docs/webseidon-workflow.svg)
 
-# Webseidon
+# Lighthouse (SoulCraft Building)
 
-**Webseidon** (`web-SY-dun`, formerly Website Crafter) helps desktop AI clients craft fast, quiet, verified websites with progressive skills, site starters, Playwright gates, and a 3D game. Published by [SoulCraft-Org](https://github.com/SoulCraft-Org) under [Apache-2.0](LICENSE).
+**Lighthouse** (`SoulCraft-Org/lighthouse`, formerly Webseidon) powers web UX budgets, Astro/Starlight starters, Playwright gates, and 3D media kit staging inside [**SoulCraft**](https://soulcraft.computer/) under [Apache-2.0](LICENSE).
+
+| Building | Public Repo | Role in SoulCraft |
+|---|---|---|
+| **Lighthouse** *(this)* | `SoulCraft-Org/lighthouse` | Web UX gates, starters, Playwright budgets, and 3D game kits |
+| **Tekton** | [SoulCraft-Org/tekton](https://github.com/SoulCraft-Org/tekton) | 6-app peer dispatch and US open-weight models (`Inkling`, `OLMo 3.1`, `Gemma 4`) |
+| **Bastion** | [SoulCraft-Org/bastion](https://github.com/SoulCraft-Org/bastion) | GitHub CI standard and Quality/Speed/Consumption pages |
+| **Pylon** | [SoulCraft-Org/pylon](https://github.com/SoulCraft-Org/pylon) | Open-weight compute catalog and `$0` spend stops |
+| **Spire** | [SoulCraft-Org/spire](https://github.com/SoulCraft-Org/spire) | Cloudflare Workers, Pages, D1, and R2 edge reactor |
+| **Aurelius** | [SoulCraft-Org/aurelius](https://github.com/SoulCraft-Org/aurelius) | Guided advisor and upcoming orchestrator harness |
 
 | Pillar | What Webseidon Enforces | Measured State (`2026-11-29`, CI run `46313007440`) |
 |---|---|---|
@@ -70,7 +79,8 @@ Live CI telemetry from [Webseidon Quality](https://soulcraft-org.github.io/webse
 
 | Item | Detail |
 |---|---|
-| [SoulCraft-Org/codysseus](https://github.com/SoulCraft-Org/codysseus) | Desktop-app-agnostic autonomous engineering pack and visual telemetry rules |
-| [SoulCraft-Org/git-crafter](https://github.com/SoulCraft-Org/git-crafter) | Pinned CI standard and Quality/Process dashboard engine |
-| [SoulCraft-Org/compute-crafter](https://github.com/SoulCraft-Org/compute-crafter) | Free tiers and included credits for static hosting and media workflows |
-| Licensing & privacy | No SoulCraft name, characters, or art in starters ([NOTICE](NOTICE)); see [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [PRIVACY.md](PRIVACY.md), and [GOVERNANCE.md](GOVERNANCE.md) |
+| [SoulCraft-Org/tekton](https://github.com/SoulCraft-Org/tekton) | Desktop-app-agnostic autonomous engineering pack and visual telemetry rules |
+| [SoulCraft-Org/bastion](https://github.com/SoulCraft-Org/bastion) | Pinned CI standard and Quality/Process dashboard engine |
+| [SoulCraft-Org/pylon](https://github.com/SoulCraft-Org/pylon) | Open-weight compute tiers and `$0` spend stops for local and cloud runs |
+| [SoulCraft-Org/spire](https://github.com/SoulCraft-Org/spire) | Cloudflare Workers, Pages, D1, R2, and KV deployment guards |
+| Licensing & privacy | No SoulCraft name, characters, or art in starters ([NOTICE](NOTICE)); get the full local RTS game at [SoulCraft Shop](https://soulcraft.computer/shop/) |
