@@ -16,7 +16,7 @@ flowchart LR
 | --- | --- |
 | Build | Run the site's own build, once. Fix a failed build before anything else |
 | Serve | Serve the build, not a dev server: the build is what ships. Give it an explicit port and refuse a busy one (`--strictPort` or its equivalent) |
-| Walk | Open each page in [page roles](https://github.com/SoulCraft-Org/webseidon/blob/main/templates/page-roles.md). Click what a visitor clicks, scroll to the end, and take a screenshot |
+| Walk | Open each page in [page roles](https://github.com/SoulCraft-Org/lighthouse/blob/main/templates/page-roles.md). Click what a visitor clicks, scroll to the end, and take a screenshot |
 | Widths | Every page at a desktop width (1280) and a phone width (390) |
 | Themes | Light and dark, when the site has both |
 | List | Write the whole list of what looks wrong before you change anything: copy, order, contrast, overlap, a page that misses its role |

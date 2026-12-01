@@ -2,7 +2,7 @@
   {
     "id": "issues.open_bugs",
     "params": {
-      "repo": "SoulCraft-Org/webseidon",
+      "repo": "SoulCraft-Org/lighthouse",
       "project_title": "Webseidon",
       "review_paths": [
         "**/*.mjs",

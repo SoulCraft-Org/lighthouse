@@ -15,6 +15,7 @@ export const STARTER_MAP = {
   tests: { src: 'tests', dest: 'tests/e2e', kind: 'dir' },
   hooks: { src: 'hooks', dest: '.claude/hooks', kind: 'dir' },
   csp: { src: 'csp', dest: 'tools', kind: 'dir' },
+  overlay: { src: 'overlay', dest: 'scripts/overlay', kind: 'dir' },
   quality: { src: 'quality', dest: 'quality', kind: 'dir' },
   process: { src: 'process', dest: 'quality/process', kind: 'dir' },
 };
@@ -133,8 +134,8 @@ export function runInstall(options = {}) {
     scaffold,
     clients,
     ecosystem: {
-      githubSetup: 'SoulCraft-Org/git-crafter',
-      openWeightCompute: 'SoulCraft-Org/compute-crafter',
+      githubSetup: 'SoulCraft-Org/bastion',
+      openWeightCompute: 'SoulCraft-Org/pylon',
       cloudflareWorker: 'game/wrangler.jsonc',
     },
   };

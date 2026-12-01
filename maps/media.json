@@ -35,7 +35,7 @@
     "The art record in the pull request"
    ],
    "rule": "Each asset's pull request records its model, prompt, licence and date in a table.",
-   "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/maps/README.md#media",
+   "rule_ref": "https://github.com/SoulCraft-Org/lighthouse/blob/main/maps/README.md#media",
    "metric": "pull_requests.body_table_share",
    "icon": "plan"
   },

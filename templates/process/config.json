@@ -1,5 +1,5 @@
 {
- "comment": "Webseidon's Process page config for a website repo, from Git Crafter's starter (templates/process/config.json at v7.1.0). Copy it to quality/process/config.json and replace my-site (repos, repo_url, heading) and OWNER (repo_url). It is also the repo's maps file (docs.maps names it). It keeps the three library maps whose every step reads a tab the website quality starter keeps (delivery, deploy and code), and the four maps of Webseidon's pack (media, stage, reveal and open), which quality/config.json pins. Keys: Git Crafter actions/pages/action.yml; maps: pages/maps/README.md.",
+ "comment": "Lighthouse Process page config for a website repo, from Bastion's starter (templates/process/config.json at v7.2.0). Copy it to quality/process/config.json and replace my-site (repos, repo_url, heading) and OWNER (repo_url). It is also the repo's maps file (docs.maps names it). It keeps the three library maps whose every step reads a tab the website quality starter keeps (delivery, deploy and code), and the four maps of the Lighthouse pack (media, stage, reveal and open), which quality/config.json pins. Keys: Bastion actions/pages/action.yml; maps: pages/maps/README.md.",
  "repos": [
   "my-site"
  ],
@@ -43,7 +43,7 @@
   "testing"
  ],
  "heading": "my-site",
- "collector": "Git Crafter actions/pages",
+ "collector": "Bastion actions/pages",
  "nav": [
   {
    "href": "index.html",

@@ -1,6 +1,6 @@
 # Quality starter for a website
 
-Your site's Quality, Speed and Consumption page, built by Git Crafter's `actions/pages` from two files you own. It is Git Crafter's [quality starter](https://github.com/SoulCraft-Org/git-crafter/blob/main/templates/quality/README.md) cut to the six tabs a site repo can measure in CI.
+Your site's Quality, Speed and Consumption page, built by Bastion's `actions/pages` from two files you own. It is Bastion's [quality starter](https://github.com/SoulCraft-Org/bastion/blob/main/templates/quality/README.md) cut to the six tabs a site repo can measure in CI.
 
 ```mermaid
 flowchart LR
@@ -13,8 +13,8 @@ flowchart LR
 | --- | --- |
 | 1 | Copy `config.json` to `<your repo>/quality/config.json` and set `name` to your site's name |
 | 2 | Edit `targets/web.json`: your production `origin`, one `key_pages` path per page role, your `src_dirs`. Copy it to `<your repo>/quality/targets/web.json` |
-| 3 | Copy Git Crafter's [ci.yml](https://github.com/SoulCraft-Org/git-crafter/blob/main/templates/ci/ci.yml) and [pages.yml](https://github.com/SoulCraft-Org/git-crafter/blob/main/templates/ci/pages.yml), then add the [process starter](../process/README.md). Set `CI_OVERFLOW_RUNNER` / `CI_FREE_POOL` so CI fails over automatically across free pools and subsidized credits under `$0` caps (never pay-per-credit) |
-| Pack | `packs` pins Webseidon's pack at a full commit SHA: it adds the four Process maps and no tab. To move it, paste a newer `main` commit's full SHA. For a local run, clone the pack at that SHA into `.code-os-packs/SoulCraft-Org/webseidon` and gitignore `.code-os-packs/` |
+| 3 | Copy Bastion's [ci.yml](https://github.com/SoulCraft-Org/bastion/blob/main/templates/ci/ci.yml) and [pages.yml](https://github.com/SoulCraft-Org/bastion/blob/main/templates/ci/pages.yml), then add the [process starter](../process/README.md). Set `CI_OVERFLOW_RUNNER` / `CI_FREE_POOL` so CI fails over automatically across free pools and subsidized credits under `$0` caps (never pay-per-credit) |
+| Pack | `packs` pins the Lighthouse pack at a full commit SHA: it adds the four Process maps and no tab. To move it, paste a newer `main` commit's full SHA. For a local run, clone the pack at that SHA into `.code-os-packs/SoulCraft-Org/lighthouse` and gitignore `.code-os-packs/` |
 
 ## The six tabs
 
@@ -43,4 +43,4 @@ A metric whose token is missing reads not measured, never 0, so every tab here i
 | `deploy.waiting_merges` | `platform: "pages"` for GitHub Pages; a Worker sets `worker_dir` instead |
 | `tests.e2e_routes` | Where the unit and browser tests live, and where each page's source lives |
 
-Each entry's `comment` says what to change. Git Crafter merges these params key by key over its own ([CONFIG.md](https://github.com/SoulCraft-Org/git-crafter/blob/main/quality/CONFIG.md)).
+Each entry's `comment` says what to change. Bastion merges these params key by key over its own ([CONFIG.md](https://github.com/SoulCraft-Org/bastion/blob/main/quality/CONFIG.md)).

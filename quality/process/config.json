@@ -1,12 +1,12 @@
 {
-  "comment": "Webseidon Process page config (Git Crafter templates/process/config.json; keys: actions/pages/action.yml). Uses all 13 Git Crafter library maps, Compute Crafter spend map, Codysseus guard/decide/equip/publish/visibility/desktop-clients maps, and Webseidon own media/stage/reveal/open maps.",
+  "comment": "Lighthouse Process page config (Bastion templates/process/config.json; keys: actions/pages/action.yml). Uses all 13 Bastion library maps, Pylon spend map, Tekton guard/decide/equip/publish/visibility/desktop-clients maps, and Lighthouse own media/stage/reveal/open maps.",
   "repos": [
-    "webseidon"
+    "lighthouse"
   ],
   "docs": {
     "maps": "quality/process/config.json"
   },
-  "repo_url": "https://github.com/SoulCraft-Org/webseidon/blob/main",
+  "repo_url": "https://github.com/SoulCraft-Org/lighthouse/blob/main",
   "quality_config": "quality/config.json",
   "maps": [
     {
@@ -111,7 +111,7 @@
             "The art record in the pull request"
           ],
           "rule": "Each asset's pull request records its model, prompt, licence and date in a table.",
-          "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/maps/README.md#media",
+          "rule_ref": "https://github.com/SoulCraft-Org/lighthouse/blob/main/maps/README.md#media",
           "metric": "pull_requests.body_table_share",
           "icon": "plan"
         },
@@ -203,7 +203,7 @@
             "CI's build artifact"
           ],
           "rule": "Build once per change; every later step reads that build.",
-          "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/maps/README.md#stage",
+          "rule_ref": "https://github.com/SoulCraft-Org/lighthouse/blob/main/maps/README.md#stage",
           "metric": "ci.latest_pr_dollars",
           "icon": "build"
         },
@@ -216,7 +216,7 @@
             "The host's preview URL"
           ],
           "rule": "Stage each changed page as a private preview; keep the change small enough for one sitting.",
-          "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/plugin/skills/craft-site/SKILL.md#6-stage-before-ship",
+          "rule_ref": "https://github.com/SoulCraft-Org/lighthouse/blob/main/plugin/skills/craft-site/SKILL.md#6-stage-before-ship",
           "metric": "pull_requests.over_400_lines",
           "icon": "production"
         },
@@ -242,7 +242,7 @@
             "A review at the pull request's head"
           ],
           "rule": "The owner saw the previews, and the pull request is reviewed at its head.",
-          "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/plugin/skills/craft-site/SKILL.md#6-stage-before-ship",
+          "rule_ref": "https://github.com/SoulCraft-Org/lighthouse/blob/main/plugin/skills/craft-site/SKILL.md#6-stage-before-ship",
           "metric": "pull_requests.reviewed",
           "icon": "review"
         },
@@ -311,7 +311,7 @@
             "Its signature move"
           ],
           "rule": "Say what the page is for first; few words come before its first action.",
-          "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/plugin/skills/craft-site/SKILL.md#1-one-role-one-signature-move",
+          "rule_ref": "https://github.com/SoulCraft-Org/lighthouse/blob/main/plugin/skills/craft-site/SKILL.md#1-one-role-one-signature-move",
           "metric": "usability.words_before_action",
           "icon": "plan"
         },
@@ -337,7 +337,7 @@
             "import() for each demo"
           ],
           "rule": "Start-up JavaScript stays under the budget; each demo loads by import() near the screen.",
-          "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/plugin/skills/craft-site/SKILL.md#2-a-start-up-budget",
+          "rule_ref": "https://github.com/SoulCraft-Org/lighthouse/blob/main/plugin/skills/craft-site/SKILL.md#2-a-start-up-budget",
           "metric": "code.client_js_kb",
           "icon": "tokens"
         },
@@ -419,7 +419,7 @@
             "The words lint"
           ],
           "rule": "Every change reaches the public repo by pull request, after the pre-publish check.",
-          "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/maps/README.md#open",
+          "rule_ref": "https://github.com/SoulCraft-Org/lighthouse/blob/main/maps/README.md#open",
           "metric": "pull_requests.commits_via_pr",
           "icon": "repo"
         },
@@ -471,7 +471,7 @@
             "The CI standard's short job"
           ],
           "rule": "A contribution's CI runs on free runners in minutes.",
-          "rule_ref": "https://github.com/SoulCraft-Org/git-crafter/blob/main/templates/ci/README.md",
+          "rule_ref": "https://github.com/SoulCraft-Org/bastion/blob/main/templates/ci/README.md",
           "metric": "issues.latest_fix_ci_minutes",
           "icon": "ci"
         }
@@ -489,8 +489,8 @@
     "ci",
     "testing"
   ],
-  "heading": "Webseidon",
-  "collector": "Git Crafter actions/pages",
+  "heading": "Lighthouse",
+  "collector": "Bastion actions/pages",
   "nav": [
     {
       "href": "index.html",
