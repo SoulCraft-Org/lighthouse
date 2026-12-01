@@ -32,7 +32,7 @@
     "CI's build artifact"
    ],
    "rule": "Build once per change; every later step reads that build.",
-   "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/maps/README.md#stage",
+   "rule_ref": "https://github.com/SoulCraft-Org/lighthouse/blob/main/maps/README.md#stage",
    "metric": "ci.latest_pr_dollars",
    "icon": "build"
   },
@@ -45,7 +45,7 @@
     "The host's preview URL"
    ],
    "rule": "Stage each changed page as a private preview; keep the change small enough for one sitting.",
-   "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/plugin/skills/craft-site/SKILL.md#6-stage-before-ship",
+   "rule_ref": "https://github.com/SoulCraft-Org/lighthouse/blob/main/plugin/skills/craft-site/SKILL.md#6-stage-before-ship",
    "metric": "pull_requests.over_400_lines",
    "icon": "production"
   },
@@ -71,7 +71,7 @@
     "A review at the pull request's head"
    ],
    "rule": "The owner saw the previews, and the pull request is reviewed at its head.",
-   "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/plugin/skills/craft-site/SKILL.md#6-stage-before-ship",
+   "rule_ref": "https://github.com/SoulCraft-Org/lighthouse/blob/main/plugin/skills/craft-site/SKILL.md#6-stage-before-ship",
    "metric": "pull_requests.reviewed",
    "icon": "review"
   },

@@ -35,7 +35,7 @@
     "The words lint"
    ],
    "rule": "Every change reaches the public repo by pull request, after the pre-publish check.",
-   "rule_ref": "https://github.com/SoulCraft-Org/webseidon/blob/main/maps/README.md#open",
+   "rule_ref": "https://github.com/SoulCraft-Org/lighthouse/blob/main/maps/README.md#open",
    "metric": "pull_requests.commits_via_pr",
    "icon": "repo"
   },
@@ -87,7 +87,7 @@
     "The CI standard's short job"
    ],
    "rule": "A contribution's CI runs on free runners in minutes.",
-   "rule_ref": "https://github.com/SoulCraft-Org/git-crafter/blob/main/templates/ci/README.md",
+   "rule_ref": "https://github.com/SoulCraft-Org/bastion/blob/main/templates/ci/README.md",
    "metric": "issues.latest_fix_ci_minutes",
    "icon": "ci"
   }

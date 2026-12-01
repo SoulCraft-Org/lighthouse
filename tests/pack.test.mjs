@@ -30,7 +30,7 @@ test("maps: each passes Git Crafter's library checks and loads beside its librar
 });
 
 test('the starters pin this pack at a full SHA and draw its four maps, every step on their Quality page', () => siteRepo((dir) => {
-  assert.deepEqual(json('templates/quality/config.json').packs.map((p) => p.replace(/@[0-9a-f]{40}$/, '@<sha>')), ['SoulCraft-Org/webseidon@<sha>']);
+  assert.deepEqual(json('templates/quality/config.json').packs.map((p) => p.replace(/@[0-9a-f]{40}$/, '@<sha>')), ['SoulCraft-Org/lighthouse@<sha>']);
   const uses = json('templates/process/config.json').maps.map((m) => m.use);
   assert.deepEqual(uses.filter((u) => MAPS.includes(u)), MAPS, 'the process starter uses every map of the pack');
   const { maps } = readDocs(dir, configScope(json('templates/process/config.json')).docs, 'quality/config.json');
@@ -59,7 +59,7 @@ test("maps/README.md: each map's section lists its steps in order, with each rul
   }
 });
 
-test("quality/process/config.json keeps Webseidon's four maps equal to maps/*.json", () => {
+test("quality/process/config.json keeps Lighthouse's four maps equal to maps/*.json", () => {
   const own = json('quality/process/config.json').maps.filter((m) => m && !('use' in m));
   assert.deepEqual(own.map((m) => m.id), MAPS);
   for (const m of own) assert.deepEqual(m, pack[m.id], m.id);

@@ -24,6 +24,7 @@ import json
 import os
 import re
 import stat
+import struct
 import subprocess
 import sys
 import tempfile
@@ -68,12 +69,51 @@ def kind(src, mode, path):
     return None
 
 
+def has_exif(suffix, data):
+    """Return True when WebP, JPEG, or PNG bytes contain an unstripped EXIF chunk."""
+    if suffix == ".webp" and len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        pos = 12
+        while pos + 8 <= len(data):
+            fourcc = data[pos:pos + 4]
+            size = struct.unpack_from("<I", data, pos + 4)[0]
+            if fourcc == b"EXIF":
+                return True
+            pos += 8 + size + (size & 1)
+    elif suffix in (".jpg", ".jpeg") and data.startswith(b"\xff\xd8"):
+        pos = 2
+        while pos + 4 <= len(data) and data[pos] == 0xFF:
+            marker = data[pos + 1]
+            if marker in (0xD8, 0xD9) or 0xD0 <= marker <= 0xD7:
+                pos += 2
+                continue
+            seg_len = struct.unpack_from(">H", data, pos + 2)[0]
+            if marker == 0xE1 and data[pos + 4:pos + 10] == b"Exif\x00\x00":
+                return True
+            if seg_len < 2 or marker == 0xDA:
+                break
+            pos += 2 + seg_len
+    elif suffix == ".png" and data.startswith(b"\x89PNG\r\n\x1a\n"):
+        pos = 8
+        while pos + 12 <= len(data):
+            size = struct.unpack_from(">I", data, pos)[0]
+            ctype = data[pos + 4:pos + 8]
+            if ctype == b"eXIf":
+                return True
+            pos += 12 + size
+    return False
+
+
 def findings(path, data, rules):
-    """The rule ids a file breaks, by line; binary data passes only with an allowed extension."""
+    """The rule ids a file breaks, by line; binary images must be EXIF-free and in binary_ok."""
+    suffix = Path(path).suffix.lower()
+    if has_exif(suffix, data):
+        return [f"{path}: image-exif (unstripped EXIF metadata)"]
     try:
         text = data.decode("utf-8")
     except UnicodeDecodeError:
-        return [] if Path(path).suffix.lower() in rules["binary_ok"] else [f"{path}: binary, not scanned"]
+        if suffix not in rules["binary_ok"]:
+            return [f"{path}: binary, not scanned"]
+        return []
     found = []
     for n, line in enumerate(text.splitlines(), 1):
         for r in rules["refuse"]:
@@ -135,8 +175,11 @@ def _seed_test_repo(tmp, mail, key):
         f"src/team/{mail}.md": "A clean page whose name holds an address\n",
         "docs/private.md": f"Not on the allow list {mail}\n",
     }
-    logo = b"\x89PNG\r\n\x1a\n\xff" + mail.encode()   # binary_ok: copied unscanned, address bytes and all
-    blobs = {"public/logo.png": logo, "public/brochure.pdf": b"%PDF-1.7\n\xff\xfe"}
+    logo = b"\x89PNG\r\n\x1a\n\xff" + mail.encode()   # binary_ok without EXIF: copied unscanned
+    exif_chunk = b"EXIF" + struct.pack("<I", 6) + b"Exif\x00\x00"
+    vp8_chunk = b"VP8 " + struct.pack("<I", 4) + b"\xff\x00\x00\x00"
+    bad_webp = b"RIFF" + struct.pack("<I", 4 + len(vp8_chunk) + len(exif_chunk)) + b"WEBP" + vp8_chunk + exif_chunk
+    blobs = {"public/logo.png": logo, "public/brochure.pdf": b"%PDF-1.7\n\xff\xfe", "public/exif.webp": bad_webp}
     for p, text in texts.items():
         (site / p).parent.mkdir(parents=True, exist_ok=True)
         (site / p).write_text(text, encoding="utf-8")
@@ -154,7 +197,7 @@ def _seed_test_repo(tmp, mail, key):
 
 def _check_clean_copy(site, out, allow, rules, logo, mail, git):
     """Remove refusing files and verify clean export + non-empty target refusal."""
-    for p in ("src/config.js", "src/contact.md", "src/notes.md", "src/link.md", f"src/team/{mail}.md", "public/brochure.pdf"):
+    for p in ("src/config.js", "src/contact.md", "src/notes.md", "src/link.md", f"src/team/{mail}.md", "public/brochure.pdf", "public/exif.webp"):
         subprocess.run(git + ["-C", str(site), "rm", "-q", p], check=True)
     subprocess.run(git + ["-C", str(site), "commit", "-q", "-m", "clean"], check=True)
     code2, _ = export(site, out, allow, rules)
@@ -169,7 +212,8 @@ def _check_refusals(site, out, allow, rules, key, mail):
     """Verify export refuses secret/PII inputs without leaking matched values or writing out."""
     code, lines = export(site, out, allow, rules)
     want = ["src/config.js:1: aws-key", "src/contact.md:1: email", "src/notes.md:1: home-path",
-            "src/link.md: a symlink", "src/team/<email>: email in its path", "public/brochure.pdf: binary"]
+            "src/link.md: a symlink", "src/team/<email>: email in its path", "public/brochure.pdf: binary",
+            "public/exif.webp: image-exif"]
     matches = all(any(line.startswith(prefix) for line in lines) for prefix in want)
     redacted = all(key not in line and mail not in line for line in lines)
     return code == 1 and not out.exists() and matches and redacted

@@ -1,8 +1,8 @@
-[![Webseidon Hero Banner](docs/webseidon-banner.png)](https://soulcraft-org.github.io/webseidon/)
+[![Webseidon Hero Banner](docs/webseidon-banner.png)](https://soulcraft-org.github.io/lighthouse/)
 
 <div align="center">
 
-[![Live Score 94 of 100](https://img.shields.io/badge/Live_Score-94%2F100-52D18C?style=for-the-badge)](https://soulcraft-org.github.io/webseidon/)
+[![Live Score 94 of 100](https://img.shields.io/badge/Live_Score-94%2F100-52D18C?style=for-the-badge)](https://soulcraft-org.github.io/lighthouse/)
 [![3D Game webseidon.glb](https://img.shields.io/badge/3D_Game-webseidon.glb-4CC9F0?style=for-the-badge)](game/README.md)
 [![Webseidon Project 6](https://img.shields.io/badge/Roadmap-Project_%236-345C96?style=for-the-badge)](https://github.com/orgs/SoulCraft-Org/projects/6)
 [![7 Skills and 6 Starters](https://img.shields.io/badge/Pack-7_Skills_%2B_6_Starters-836412?style=for-the-badge)](plugin/README.md)
@@ -36,7 +36,7 @@
 
 ![Webseidon Live Telemetry Scorecard (94/100, CI run 46313007440, read 2026-11-29)](docs/webseidon-live-score.svg)
 
-Live CI telemetry from [Webseidon Quality](https://soulcraft-org.github.io/webseidon/), [Process](https://soulcraft-org.github.io/webseidon/process.html), and [CI run 46313007440](https://github.com/SoulCraft-Org/webseidon/actions/runs/46313007440) (`2026-11-29`).
+Live CI telemetry from [Lighthouse Quality](https://soulcraft-org.github.io/lighthouse/), [Process](https://soulcraft-org.github.io/lighthouse/process.html), and [CI run 46313007440](https://github.com/SoulCraft-Org/lighthouse/actions/runs/46313007440) (`2026-11-29`).
 
 ## Desktop Coding Apps
 
@@ -66,8 +66,9 @@ Live CI telemetry from [Webseidon Quality](https://soulcraft-org.github.io/webse
 | `templates/tests/` | Playwright checks for JS budget, origin, motion, and words | [templates/tests/README.md](templates/tests/README.md) |
 | `templates/hooks/` | Python session guards against unverified deploys and staging mistakes | [templates/hooks/README.md](templates/hooks/README.md) |
 | `templates/csp/` | SHA-256 CSP inline script hash generator (`csp-hashes.mjs`) | [templates/csp/README.md](templates/csp/README.md) |
-| `templates/quality/` | Six-tab website Quality starter pinning `SoulCraft-Org/webseidon` | [templates/quality/README.md](templates/quality/README.md) |
-| `templates/process/` | Process dashboard starter loading Webseidon's four Process maps | [templates/process/README.md](templates/process/README.md) |
+| `templates/overlay/` | Public-fixture vs deploy-only private-data overlay (`overlay.mjs`) | [templates/overlay/README.md](templates/overlay/README.md) |
+| `templates/quality/` | Six-tab website Quality starter pinning `SoulCraft-Org/lighthouse` | [templates/quality/README.md](templates/quality/README.md) |
+| `templates/process/` | Process dashboard starter loading Lighthouse's four Process maps | [templates/process/README.md](templates/process/README.md) |
 | `templates/*.md` | Shared role, art record, and pull request templates | [page-roles](templates/page-roles.md), [art-record](templates/art-record.md), [pull-request](templates/pull-request.md) |
 | `game/` | Playable in-repo Webseidon 3D site-crafting game and Workers config | [game/README.md](game/README.md) |
 | `maps/` | Four Process maps (`media`, `stage`, `reveal`, `open`) pinned by [pack.json](pack.json) | [maps/README.md](maps/README.md) |

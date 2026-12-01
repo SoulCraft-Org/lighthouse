@@ -1,6 +1,6 @@
 {
-  "comment": "Webseidon's own Quality, Speed and Consumption config: all 13 Git Crafter tabs, Compute Crafter's Credits tab, and Codysseus's 9 core consumer tabs. Packs are pinned by 40-hex commit SHA. Local-only metrics automatically stay not measured in CI and are verified absent by tests/privacy.mjs. Keys: Git Crafter quality/CONFIG.md.",
-  "name": "Webseidon",
+  "comment": "Lighthouse Quality, Speed and Consumption config: all 13 Bastion tabs, Pylon's Credits tab, and Tekton's 9 core consumer tabs. Packs are pinned by 40-hex commit SHA. Local-only metrics automatically stay not measured in CI and are verified absent by tests/privacy.mjs. Keys: Bastion quality/CONFIG.md.",
+  "name": "Lighthouse",
   "tabs": [
     "code",
     "documentation",
@@ -27,8 +27,8 @@
     ["visibility", "Visibility"]
   ],
   "packs": [
-    "SoulCraft-Org/compute-crafter@d6b01c2b8e9163ab4720e8ef20b2984bcafda85c",
-    "SoulCraft-Org/codysseus@69a6bd598b206e2697e3dadc7db46204378eb775"
+    "SoulCraft-Org/pylon@b47ac100a4a26f6789e165ef31547c621f15b81d",
+    "SoulCraft-Org/tekton@a869ce0fe11410fb4a63f33b54a3db9ce8060abe"
   ],
   "targets": "quality/targets"
 }
