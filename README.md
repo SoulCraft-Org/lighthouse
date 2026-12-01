@@ -26,7 +26,7 @@
 | **Spire** | [SoulCraft-Org/spire](https://github.com/SoulCraft-Org/spire) | Cloudflare Workers, Pages, D1, and R2 edge reactor |
 | **Aurelius** | [SoulCraft-Org/aurelius](https://github.com/SoulCraft-Org/aurelius) | Guided advisor and upcoming orchestrator harness |
 
-| Pillar | What Webseidon Enforces | Measured State (`2026-11-29`, CI run `46313007440`) |
+| Pillar | What Lighthouse Enforces | Measured State (`2026-11-29`, CI run `46313007440`) |
 |---|---|---|
 | **Quality** | Page roles, zero layout shift, same-origin requests, pausable motion, clean copy | `93/100` Quality (`0` open bugs, `100%` fixture bad-site catch) |
 | **Speed** | `<= 15 KB` gzip start-up JS, lazy WebGL `3D`, under `25,000` GLB triangles | `97/100` Speed (`15,918` tris, `1.05 MB` `webseidon.glb`) |
@@ -38,30 +38,38 @@
 
 Live CI telemetry from [Lighthouse Quality](https://soulcraft-org.github.io/lighthouse/), [Process](https://soulcraft-org.github.io/lighthouse/process.html), and [CI run 46313007440](https://github.com/SoulCraft-Org/lighthouse/actions/runs/46313007440) (`2026-11-29`).
 
+## Upstream engine vs customer site
+
+| Layer | Repository | Purpose |
+|---|---|---|
+| Upstream engine and starters | `SoulCraft-Org/lighthouse` *(this)* | Portable skills, Playwright checks, templates, and Process maps (`media`, `stage`, `reveal`, `open`) |
+| Customer site copy | `<owner>/<site>` (for example, `SoulCraft-Org/website`) | Site-specific `DESIGN.md`, `docs/page-roles.md`, pages, and `quality/config.json` pinning this pack by SHA |
+
 ## Desktop Coding Apps
 
-| Client | How Webseidon Loads | Mascot / Spec |
+| Client | How Lighthouse Loads | Mascot / Spec |
 |---|---|---|
 | **Antigravity** | Installs skills via `node tools/install.mjs` and reads `AGENTS.md` | [docs/SPEC.md](docs/SPEC.md) |
-| **OpenCode** | Reads root `AGENTS.md` and `~/.agents/skills/webseidon` | [plugin/README.md](plugin/README.md) |
+| **OpenCode** | Reads root `AGENTS.md` and `~/.agents/skills/lighthouse` | [plugin/README.md](plugin/README.md) |
 | **Zed** | Loads shared rules and progressive `SKILL.md` guides | [plugin/assets/webseidon-icon.png](plugin/assets/webseidon-icon.png) |
-| **Goose** | Reads `AGENTS.md` and `~/.agents/skills/webseidon` | [game/README.md](game/README.md) |
+| **Goose** | Reads `AGENTS.md` and `~/.agents/skills/lighthouse` | [game/README.md](game/README.md) |
 | **Ollama** | Pairs open-weight coding models with `templates/tests` and `guards.py` | [tools/install.mjs](tools/install.mjs) |
-| **Claude Desktop** | Installs `webseidon@webseidon` via `.claude-plugin/marketplace.json` | [SUPPORT.md](SUPPORT.md) |
+| **Claude Desktop** | Installs `lighthouse@lighthouse` via `.claude-plugin/marketplace.json` | [SUPPORT.md](SUPPORT.md) |
 
 ## Quickstart
 
 | Option | Command or Action | Details |
 |---|---|---|
-| **1 Install Skills (Free)** | `node tools/install.mjs --dry-run` then `node tools/install.mjs` | Writes `~/.agents/skills/webseidon` safely (`claude plugin marketplace add SoulCraft-Org/webseidon`) |
-| **2 Copy Starters** | `node tools/install.mjs --scaffold <site>` | Copies `DESIGN.md`, Playwright specs, guard hooks, CSP hashes, Quality, and Process configs |
-| **3 Deploy 3D Worker** | [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/SoulCraft-Org/webseidon/tree/main/game) | Launches the stateless `webseidon-game` Worker and `webseidon.glb` stage |
+| **1 Install Skills (Free)** | `node tools/install.mjs --dry-run` then `node tools/install.mjs` | Writes `~/.agents/skills/lighthouse` safely (`claude plugin marketplace add SoulCraft-Org/lighthouse`) |
+| **2 Copy Starters** | `node tools/install.mjs --scaffold <site>` | Copies `DESIGN.md`, `docs/page-roles.md`, Playwright specs, guard hooks, CSP hashes, Quality, and Process configs |
+| **3 Deploy 3D Worker** | [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/SoulCraft-Org/lighthouse/tree/main/game) | Launches the stateless `webseidon-game` Worker and `webseidon.glb` stage |
 
 ## Folder map
 
 | Folder | Purpose | Reference |
 |---|---|---|
-| `plugin/` | Distributable Webseidon plugin manifest (`0.2.2`), mascot icon, and seven skills | [plugin/README.md](plugin/README.md) |
+| `plugin/` | Distributable Lighthouse plugin manifest (`0.2.2`), mascot icon, and seven skills | [plugin/README.md](plugin/README.md) |
+| `templates/` | Template catalog indexing every page guide, guard, and starter config | [templates/README.md](templates/README.md) |
 | `templates/design/` | Copyable `DESIGN.md` visual contract and anti-slop rules | [templates/design/README.md](templates/design/README.md) |
 | `templates/tests/` | Playwright checks for JS budget, origin, motion, and words | [templates/tests/README.md](templates/tests/README.md) |
 | `templates/hooks/` | Python session guards against unverified deploys and staging mistakes | [templates/hooks/README.md](templates/hooks/README.md) |
@@ -70,7 +78,7 @@ Live CI telemetry from [Lighthouse Quality](https://soulcraft-org.github.io/ligh
 | `templates/quality/` | Six-tab website Quality starter pinning `SoulCraft-Org/lighthouse` | [templates/quality/README.md](templates/quality/README.md) |
 | `templates/process/` | Process dashboard starter loading Lighthouse's four Process maps | [templates/process/README.md](templates/process/README.md) |
 | `templates/*.md` | Shared role, art record, and pull request templates | [page-roles](templates/page-roles.md), [art-record](templates/art-record.md), [pull-request](templates/pull-request.md) |
-| `game/` | Playable in-repo Webseidon 3D site-crafting game and Workers config | [game/README.md](game/README.md) |
+| `game/` | Playable in-repo 3D site-crafting game and Workers config | [game/README.md](game/README.md) |
 | `maps/` | Four Process maps (`media`, `stage`, `reveal`, `open`) pinned by [pack.json](pack.json) | [maps/README.md](maps/README.md) |
 | `quality/` | Live Quality, Process, and 3D Pages enhancer (`enhance-pages.mjs`) | [quality/enhance-pages.mjs](quality/enhance-pages.mjs) |
 | `tools/` | Installer CLI, plugin validator, voice lint wrapper, and public exporter | [tools/export_public.py](tools/export_public.py) |

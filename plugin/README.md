@@ -1,7 +1,7 @@
-# Webseidon Plugin
+# Lighthouse Plugin
 
 <p align="center">
-  <img src="assets/webseidon-icon.png" alt="Webseidon Mascot Icon" width="140">
+  <img src="assets/webseidon-icon.png" alt="Lighthouse Mascot Icon" width="140">
 </p>
 
 Seven focused skills for planning, styling, testing, previewing, and staging static and Cloudflare-ready websites across desktop AI clients.
