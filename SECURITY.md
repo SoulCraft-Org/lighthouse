@@ -1,6 +1,6 @@
 # Security
 
-Webseidon is licensed under [Apache-2.0](LICENSE) and published by SoulCraft-Org. Report a security problem privately, never in a public issue.
+Lighthouse (formerly Webseidon) is licensed under [Apache-2.0](LICENSE) and published by SoulCraft-Org. Report a security problem privately, never in a public issue.
 
 ```mermaid
 flowchart LR
@@ -9,7 +9,7 @@ flowchart LR
 
 | Step | How |
 | --- | --- |
-| Report | GitHub private vulnerability reporting: [Report a vulnerability](https://github.com/SoulCraft-Org/webseidon/security/advisories/new) |
+| Report | GitHub private vulnerability reporting: [Report a vulnerability](https://github.com/SoulCraft-Org/lighthouse/security/advisories/new) |
 | Never | open a public issue for a security problem, or paste a key value anywhere |
 | Then | the fix lands by pull request, and the advisory names the reporter unless they ask otherwise |
 | Conduct | A conduct problem uses the same private form: see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |

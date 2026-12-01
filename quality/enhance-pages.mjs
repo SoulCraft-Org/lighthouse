@@ -104,10 +104,10 @@ export const FX_JS = `(function(){
           </video>
         </div>
         <div class="wfx-badges">
-          <a class="wfx-pill gold" href="https://github.com/SoulCraft-Org/webseidon">🌊 Repo</a>
+          <a class="wfx-pill gold" href="https://github.com/SoulCraft-Org/lighthouse">🌊 Repo</a>
           <a class="wfx-pill" href="index.html">📊 Quality</a>
           <a class="wfx-pill" href="process.html">⚙️ Process</a>
-          <a class="wfx-pill" href="https://github.com/SoulCraft-Org/webseidon/tree/main/game">🎮 3D Game</a>
+          <a class="wfx-pill" href="https://github.com/SoulCraft-Org/lighthouse/tree/main/game">🎮 3D Game</a>
         </div>
       </div>
 

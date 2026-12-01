@@ -1,7 +1,7 @@
 /** Supported desktop AI clients that drive Webseidon in a repository. */
 export const DESKTOP_CLIENTS = [
   { id: 'antigravity', label: 'Antigravity', install: 'Plugin / agent skills auto-load from repository skills' },
-  { id: 'claude', label: 'Claude Code', install: 'claude plugin marketplace add SoulCraft-Org/webseidon && claude plugin install webseidon@webseidon' },
+  { id: 'claude', label: 'Claude Code', install: 'claude plugin marketplace add SoulCraft-Org/lighthouse && claude plugin install lighthouse@lighthouse' },
   { id: 'opencode', label: 'OpenCode', install: 'Load AGENTS.md and plugin/skills/*/SKILL.md from workspace' },
   { id: 'goose', label: 'Goose', install: 'Point agent instructions to AGENTS.md and plugin/skills/' },
   { id: 'ollama', label: 'Ollama + Local', install: 'Pair open-weight coding model with templates/tests and hooks' },

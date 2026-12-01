@@ -1,19 +1,19 @@
 {
-  "name": "webseidon",
-  "displayName": "Webseidon",
+  "name": "lighthouse",
+  "displayName": "Lighthouse",
   "version": "0.2.2",
-  "description": "Webseidon: craft fast, accessible websites across desktop AI clients with page roles, start-up budgets, same-origin checks, pausable motion, and staged shipping.",
+  "description": "Lighthouse: craft fast, accessible websites across desktop AI clients with page roles, start-up budgets, same-origin checks, pausable motion, and staged shipping.",
   "author": {
     "name": "SoulCraft-Org",
     "url": "https://github.com/SoulCraft-Org"
   },
-  "homepage": "https://github.com/SoulCraft-Org/webseidon",
-  "repository": "https://github.com/SoulCraft-Org/webseidon",
+  "homepage": "https://github.com/SoulCraft-Org/lighthouse",
+  "repository": "https://github.com/SoulCraft-Org/lighthouse",
   "icon": "./icon.svg",
-  "documentationUrl": "https://github.com/SoulCraft-Org/webseidon/blob/main/plugin/README.md",
-  "supportUrl": "https://github.com/SoulCraft-Org/webseidon/blob/main/SUPPORT.md",
-  "privacyPolicyUrl": "https://github.com/SoulCraft-Org/webseidon/blob/main/PRIVACY.md",
-  "termsOfServiceUrl": "https://github.com/SoulCraft-Org/webseidon/blob/main/LICENSE",
+  "documentationUrl": "https://github.com/SoulCraft-Org/lighthouse/blob/main/plugin/README.md",
+  "supportUrl": "https://github.com/SoulCraft-Org/lighthouse/blob/main/SUPPORT.md",
+  "privacyPolicyUrl": "https://github.com/SoulCraft-Org/lighthouse/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/SoulCraft-Org/lighthouse/blob/main/LICENSE",
   "license": "Apache-2.0",
   "keywords": ["website", "web-performance", "accessibility", "static-site", "playwright"]
 }

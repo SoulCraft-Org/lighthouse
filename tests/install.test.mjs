@@ -40,12 +40,12 @@ test('installSkills supports dry-run without writes, full install, and idempoten
     assert.equal(dry.dryRun, true);
     assert.equal(dry.skillsCount, 7);
     assert.ok(dry.copied >= 7);
-    assert.equal(existsSync(join(home, '.agents', 'skills', 'webseidon')), false);
+    assert.equal(existsSync(join(home, '.agents', 'skills', 'lighthouse')), false);
 
     const applied = installSkills({ home });
     assert.equal(applied.skillsCount, 7);
-    assert.ok(existsSync(join(home, '.agents', 'skills', 'webseidon', 'craft-site', 'SKILL.md')));
-    assert.ok(existsSync(join(home, '.agents', 'skills', 'webseidon', 'prompt-meshy', 'SKILL.md')));
+    assert.ok(existsSync(join(home, '.agents', 'skills', 'lighthouse', 'craft-site', 'SKILL.md')));
+    assert.ok(existsSync(join(home, '.agents', 'skills', 'lighthouse', 'prompt-meshy', 'SKILL.md')));
 
     const again = installSkills({ home });
     assert.equal(again.copied, 0);
@@ -70,6 +70,9 @@ test('scaffoldSite copies starters and backs up conflicting files without overwr
     assert.deepEqual(res.starters, Object.keys(STARTER_MAP));
     assert.equal(readFileSync(join(site, 'DESIGN.md.bak'), 'utf8'), '# Existing Custom Design\n');
     assert.ok(existsSync(join(site, 'tests/e2e/budget.spec.ts')));
+    assert.ok(existsSync(join(site, 'docs/page-roles.md')));
+    assert.ok(existsSync(join(site, 'docs/art-record.md')));
+    assert.ok(existsSync(join(site, '.github/PULL_REQUEST_TEMPLATE.md')));
     assert.ok(existsSync(join(site, '.claude/hooks/guards.py')));
     assert.ok(existsSync(join(site, 'quality/config.json')));
     assert.ok(existsSync(join(site, 'quality/process/config.json')));

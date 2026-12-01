@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Cross-platform Webseidon setup for desktop AI coding clients and site repositories.
-// Installs skills into ~/.agents/skills/webseidon and optionally copies templates/ starters safely.
+// Cross-platform Lighthouse setup for desktop AI coding clients and site repositories.
+// Installs skills into ~/.agents/skills/lighthouse and optionally copies templates/ starters safely.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,6 +12,9 @@ export const CLIENT_IDS = ['antigravity', 'claude-desktop', 'opencode', 'zed', '
 
 export const STARTER_MAP = {
   design: { src: 'design/DESIGN.md', dest: 'DESIGN.md', kind: 'file' },
+  pageRoles: { src: 'page-roles.md', dest: 'docs/page-roles.md', kind: 'file' },
+  artRecord: { src: 'art-record.md', dest: 'docs/art-record.md', kind: 'file' },
+  pullRequest: { src: 'pull-request.md', dest: '.github/PULL_REQUEST_TEMPLATE.md', kind: 'file' },
   tests: { src: 'tests', dest: 'tests/e2e', kind: 'dir' },
   hooks: { src: 'hooks', dest: '.claude/hooks', kind: 'dir' },
   csp: { src: 'csp', dest: 'tools', kind: 'dir' },
@@ -77,17 +80,17 @@ function copyTreeSafe(srcDir, destDir, dryRun, stats = { copied: 0, backedUp: 0,
   return stats;
 }
 
-/** Copy portable webseidon skills into <home>/.agents/skills/webseidon. */
+/** Copy portable Lighthouse skills into <home>/.agents/skills/lighthouse. */
 export function installSkills({ home = os.homedir(), dryRun = false, sourceDir = REPO_ROOT } = {}) {
   const srcSkills = path.join(path.resolve(sourceDir), 'plugin', 'skills');
   if (!existsSync(srcSkills)) throw new Error(`Missing plugin/skills directory: ${srcSkills}`);
-  const destSkills = path.join(path.resolve(home), '.agents', 'skills', 'webseidon');
+  const destSkills = path.join(path.resolve(home), '.agents', 'skills', 'lighthouse');
   const stats = copyTreeSafe(srcSkills, destSkills, dryRun);
   const count = readdirSync(srcSkills, { withFileTypes: true }).filter((e) => e.isDirectory()).length;
   return { destSkills, skillsCount: count, dryRun, ...stats };
 }
 
-/** Copy selected Webseidon starters into a site repository without deleting user files. */
+/** Copy selected Lighthouse starters into a site repository without deleting user files. */
 export function scaffoldSite({ targetDir, dryRun = false, sourceDir = REPO_ROOT, starters = Object.keys(STARTER_MAP) } = {}) {
   if (!targetDir) throw new Error('targetDir is required for scaffolding');
   const resolvedTarget = path.resolve(targetDir);
@@ -117,7 +120,7 @@ function resolveStarters(raw) {
   return list;
 }
 
-/** Run the full Webseidon skills + optional starter install and return structured state. */
+/** Run the full Lighthouse skills + optional starter install and return structured state. */
 export function runInstall(options = {}) {
   const home = path.resolve(options.home ?? os.homedir());
   const platform = options.platform ?? process.platform;
@@ -164,7 +167,7 @@ function parseArgs(argv) {
 
 function printSummary(summary) {
   const mode = summary.dryRun ? 'dry-run' : 'applied';
-  console.log(`Webseidon install (${mode}): ${summary.skills.skillsCount} skills -> ${summary.skills.destSkills}`);
+  console.log(`Lighthouse install (${mode}): ${summary.skills.skillsCount} skills -> ${summary.skills.destSkills}`);
   for (const client of summary.clients) {
     console.log(`  - ${client.name} (${client.id}): ${client.detected ? 'detected' : 'not detected'}`);
   }

@@ -1,10 +1,10 @@
-# Webseidon
+# Lighthouse
 
 Instructions for every coding agent across Antigravity, OpenCode, Claude Desktop, Zed, Goose, and Ollama (via `AGENTS.md`, `CLAUDE.md`, and `.agents/`).
 
 | Topic | Rule |
 | --- | --- |
-| What this repo is | Webseidon (`SoulCraft-Org/webseidon`): desktop-app-agnostic plugin, starters, Quality/Process maps, Playwright checks, and the 3D game |
+| What this repo is | Lighthouse (`SoulCraft-Org/lighthouse`, formerly Webseidon): desktop-app-agnostic plugin, starters, Quality/Process maps, Playwright checks, and the 3D game |
 | Build and test | `pip install -r tools/requirements.txt` once, then `python3 -I tools/check_plugin.py --self-test`, `python3 -I tools/check_plugin.py`, `bash tools/voice_lint.sh` and `bash tests/engine.sh`. CI runs them through Git Crafter's `ci-standard.yml` |
 | Starters | `templates/` holds what a site repo copies. `tests/starters.test.mjs` checks each against Git Crafter's engine at the `ci.yml` pin; a README table that disagrees with its config fails it |
 | Shipping | Branch, commit with `git commit -s`, stage by path, push the branch and open a pull request. Never push to `main` |
