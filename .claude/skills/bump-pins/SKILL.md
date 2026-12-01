@@ -1,6 +1,6 @@
 ---
 name: bump-pins
-description: Moves the Git Crafter engine pin and pack pins to their latest release tags or reviewed commits in one pull request. Use when an upstream pack or engine publishes a release.
+description: Moves the Bastion engine pin and pack pins to their latest release tags or reviewed commits in one pull request. Use when an upstream pack or engine publishes a release.
 compatibility: Requires gh signed in and git.
 ---
 

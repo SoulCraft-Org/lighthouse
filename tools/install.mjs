@@ -13,6 +13,8 @@ export const CLIENT_IDS = ['antigravity', 'claude-desktop', 'opencode', 'zed', '
 export const STARTER_MAP = {
   design: { src: 'design/DESIGN.md', dest: 'DESIGN.md', kind: 'file' },
   pageRoles: { src: 'page-roles.md', dest: 'docs/page-roles.md', kind: 'file' },
+  artRecord: { src: 'art-record.md', dest: 'docs/art-record.md', kind: 'file' },
+  pullRequest: { src: 'pull-request.md', dest: '.github/PULL_REQUEST_TEMPLATE.md', kind: 'file' },
   tests: { src: 'tests', dest: 'tests/e2e', kind: 'dir' },
   hooks: { src: 'hooks', dest: '.claude/hooks', kind: 'dir' },
   csp: { src: 'csp', dest: 'tools', kind: 'dir' },

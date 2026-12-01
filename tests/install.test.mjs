@@ -71,6 +71,8 @@ test('scaffoldSite copies starters and backs up conflicting files without overwr
     assert.equal(readFileSync(join(site, 'DESIGN.md.bak'), 'utf8'), '# Existing Custom Design\n');
     assert.ok(existsSync(join(site, 'tests/e2e/budget.spec.ts')));
     assert.ok(existsSync(join(site, 'docs/page-roles.md')));
+    assert.ok(existsSync(join(site, 'docs/art-record.md')));
+    assert.ok(existsSync(join(site, '.github/PULL_REQUEST_TEMPLATE.md')));
     assert.ok(existsSync(join(site, '.claude/hooks/guards.py')));
     assert.ok(existsSync(join(site, 'quality/config.json')));
     assert.ok(existsSync(join(site, 'quality/process/config.json')));

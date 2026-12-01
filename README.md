@@ -61,7 +61,7 @@ Live CI telemetry from [Lighthouse Quality](https://soulcraft-org.github.io/ligh
 | Option | Command or Action | Details |
 |---|---|---|
 | **1 Install Skills (Free)** | `node tools/install.mjs --dry-run` then `node tools/install.mjs` | Writes `~/.agents/skills/lighthouse` safely (`claude plugin marketplace add SoulCraft-Org/lighthouse`) |
-| **2 Copy Starters** | `node tools/install.mjs --scaffold <site>` | Copies `DESIGN.md`, `docs/page-roles.md`, Playwright specs, guard hooks, CSP hashes, Quality, and Process configs |
+| **2 Copy Starters** | `node tools/install.mjs --scaffold <site>` | Copies `DESIGN.md`, `docs/page-roles.md`, `docs/art-record.md`, `.github/PULL_REQUEST_TEMPLATE.md`, Playwright specs, guard hooks, CSP hashes, `scripts/overlay`, Quality, and Process configs |
 | **3 Deploy 3D Worker** | [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/SoulCraft-Org/lighthouse/tree/main/game) | Launches the stateless `webseidon-game` Worker and `webseidon.glb` stage |
 
 ## Folder map
