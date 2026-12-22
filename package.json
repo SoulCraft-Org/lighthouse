@@ -8,6 +8,6 @@
     "lighthouse-install": "tools/install.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1"
+    "@playwright/test": "1.65.2"
   }
 }
